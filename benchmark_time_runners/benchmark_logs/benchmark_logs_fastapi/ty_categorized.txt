@@ -1,0 +1,3045 @@
+Execution Time: 0.1484s
+Total Errors Found: 194
+========================================
+ERROR BREAKDOWN:
+  - invalid-parameter-default: 161
+  - invalid-argument-type: 12
+  - unresolved-import: 8
+  - unresolved-attribute: 5
+  - invalid-return-type: 3
+  - invalid-type-form: 1
+  - no-matching-overload: 1
+  - invalid-method-override: 1
+  - call-non-callable: 1
+  - invalid-assignment: 1
+========================================
+
+--- Ty Output ---
+warning[deprecated]: The function `eval_type_lenient` is deprecated
+  --> fastapi/fastapi/_compat/main.py:29:21
+   |
+27 |     from .v2 import Url as Url
+28 |     from .v2 import Validator as Validator
+29 |     from .v2 import evaluate_forwardref as evaluate_forwardref
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `eval_type_lenient` is deprecated, use `try_eval_type` instead.
+30 |     from .v2 import get_missing_field_error as get_missing_field_error
+31 |     from .v2 import (
+   |
+info: rule `deprecated` is enabled by default
+
+error[invalid-return-type]: Return type does not match returned value
+  --> fastapi/fastapi/_compat/main.py:53:56
+   |
+52 | @lru_cache
+53 | def get_cached_model_fields(model: Type[BaseModel]) -> List[ModelField]:
+   |                                                        ---------------- Expected `list[fastapi.fastapi._compat.model_field.ModelField]` because of return type
+54 |     if lenient_issubclass(model, may_v1.BaseModel):
+55 |         from fastapi._compat import v1
+56 |
+57 |         return v1.get_model_fields(model)
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `list[fastapi.fastapi._compat.model_field.ModelField]`, found `list[Unknown | pydantic.v1.fields.ModelField]`
+58 |     else:
+59 |         from . import v2
+   |
+info: rule `invalid-return-type` is enabled by default
+
+error[invalid-argument-type]: Argument to function `get_annotation_from_field_info` is incorrect
+   --> fastapi/fastapi/_compat/main.py:141:36
+    |
+140 |         return v1.get_annotation_from_field_info(
+141 |             annotation=annotation, field_info=field_info, field_name=field_name
+    |                                    ^^^^^^^^^^^^^^^^^^^^^ Expected `FieldInfo`, found `FieldInfo | FieldInfo`
+142 |         )
+143 |     else:
+    |
+info: Element `FieldInfo` of this union is not assignable to `FieldInfo`
+info: Function defined here
+    --> venv/lib/python3.11/site-packages/pydantic/v1/schema.py:1001:5
+     |
+1001 | def get_annotation_from_field_info(
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1002 |     annotation: Any, field_info: FieldInfo, field_name: str, validate_assignment: bool = False
+     |                      --------------------- Parameter declared here
+1003 | ) -> Type[Any]:
+1004 |     """
+     |
+info: Union variant `def get_annotation_from_field_info(annotation: Any, field_info: FieldInfo, field_name: str, validate_assignment: bool = Literal[False]) -> type[Any]` is incompatible with this call site
+info: Attempted to call union type `Any | (def get_annotation_from_field_info(annotation: Any, field_info: FieldInfo, field_name: str, validate_assignment: bool = Literal[False]) -> type[Any])`
+info: rule `invalid-argument-type` is enabled by default
+
+error[invalid-return-type]: Return type does not match returned value
+   --> fastapi/fastapi/_compat/main.py:287:20
+    |
+285 |           )
+286 |           if not PYDANTIC_V2:
+287 |               return v1_field_maps, v1_definitions
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `tuple[dict[tuple[fastapi.fastapi._compat.model_field.ModelField, Literal["validation", "serialization"]], dict[str, Any]], dict[str, dict[str, Any]]]`, found `tuple[dict[tuple[Unknown | pydantic.v1.fields.ModelField, Literal["validation", "serialization"]], dict[str, Any]], dict[str, dict[str, Any]]]`
+288 |           else:
+289 |               from . import v2
+    |
+   ::: fastapi/fastapi/_compat/main.py:272:6
+    |
+270 |       model_name_map: ModelNameMap,
+271 |       separate_input_output_schemas: bool = True,
+272 |   ) -> Tuple[
+    |  ______-
+273 | |     Dict[
+274 | |         Tuple[ModelField, Literal["validation", "serialization"]],
+275 | |         may_v1.JsonSchemaValue,
+276 | |     ],
+277 | |     Dict[str, Dict[str, Any]],
+278 | | ]:
+    | |_- Expected `tuple[dict[tuple[fastapi.fastapi._compat.model_field.ModelField, Literal["validation", "serialization"]], dict[str, Any]], dict[str, dict[str, Any]]]` because of return type
+279 |       if sys.version_info < (3, 14):
+280 |           v1_fields = [field for field in fields if isinstance(field, may_v1.ModelField)]
+    |
+info: rule `invalid-return-type` is enabled by default
+
+error[invalid-return-type]: Return type does not match returned value
+   --> fastapi/fastapi/_compat/main.py:299:20
+    |
+297 |               all_definitions = {**v1_definitions, **v2_definitions}
+298 |               all_field_maps = {**v1_field_maps, **v2_field_maps}
+299 |               return all_field_maps, all_definitions
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `tuple[dict[tuple[fastapi.fastapi._compat.model_field.ModelField, Literal["validation", "serialization"]], dict[str, Any]], dict[str, dict[str, Any]]]`, found `tuple[dict[Unknown | tuple[Unknown | pydantic.v1.fields.ModelField, Literal["validation", "serialization"]] | tuple[fastapi.fastapi._compat.v2.ModelField, Literal["validation", "serialization"]], Unknown | dict[str, Any]], dict[Unknown | str, Unknown | dict[str, Any]]]`
+300 |
+301 |       # Pydantic v1 is not supported since Python 3.14
+    |
+   ::: fastapi/fastapi/_compat/main.py:272:6
+    |
+270 |       model_name_map: ModelNameMap,
+271 |       separate_input_output_schemas: bool = True,
+272 |   ) -> Tuple[
+    |  ______-
+273 | |     Dict[
+274 | |         Tuple[ModelField, Literal["validation", "serialization"]],
+275 | |         may_v1.JsonSchemaValue,
+276 | |     ],
+277 | |     Dict[str, Dict[str, Any]],
+278 | | ]:
+    | |_- Expected `tuple[dict[tuple[fastapi.fastapi._compat.model_field.ModelField, Literal["validation", "serialization"]], dict[str, Any]], dict[str, dict[str, Any]]]` because of return type
+279 |       if sys.version_info < (3, 14):
+280 |           v1_fields = [field for field in fields if isinstance(field, may_v1.ModelField)]
+    |
+info: rule `invalid-return-type` is enabled by default
+
+error[invalid-argument-type]: Argument to function `get_schema_from_model_field` is incorrect
+   --> fastapi/fastapi/_compat/main.py:330:13
+    |
+328 |             field=field,
+329 |             model_name_map=model_name_map,
+330 |             field_mapping=field_mapping,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `dict[tuple[Unknown | ModelField, Literal["validation", "serialization"]], dict[str, Any]]`, found `dict[tuple[ModelField, Literal["validation", "serialization"]], dict[str, Any]]`
+331 |             separate_input_output_schemas=separate_input_output_schemas,
+332 |         )
+    |
+info: Function defined here
+   --> fastapi/fastapi/_compat/v1.py:236:5
+    |
+236 |   def get_schema_from_model_field(
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+237 |       *,
+238 |       field: ModelField,
+239 |       model_name_map: ModelNameMap,
+240 | /     field_mapping: Dict[
+241 | |         Tuple[ModelField, Literal["validation", "serialization"]], JsonSchemaValue
+242 | |     ],
+    | |_____- Parameter declared here
+243 |       separate_input_output_schemas: bool = True,
+244 |   ) -> Dict[str, Any]:
+    |
+info: rule `invalid-argument-type` is enabled by default
+
+warning[deprecated]: The class `BaseConfig` is deprecated
+  --> fastapi/fastapi/_compat/v1.py:29:26
+   |
+28 | if not PYDANTIC_V2:
+29 |     from pydantic import BaseConfig as BaseConfig
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^ BaseConfig is deprecated. Use the `pydantic.ConfigDict` instead.
+30 |     from pydantic import BaseModel as BaseModel
+31 |     from pydantic import ValidationError as ValidationError
+   |
+info: rule `deprecated` is enabled by default
+
+warning[deprecated]: The class `Color` is deprecated
+  --> fastapi/fastapi/_compat/v1.py:34:32
+   |
+32 |     from pydantic import create_model as create_model
+33 |     from pydantic.class_validators import Validator as Validator
+34 |     from pydantic.color import Color as Color
+   |                                ^^^^^^^^^^^^^^ The `Color` class is deprecated, use `pydantic_extra_types` instead. See https://docs.pydantic.dev/latest/api/pydantic_extra_types_color/.
+35 |     from pydantic.error_wrappers import ErrorWrapper as ErrorWrapper
+36 |     from pydantic.errors import MissingError
+   |
+info: rule `deprecated` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_FROZENSET`
+  --> fastapi/fastapi/_compat/v1.py:38:9
+   |
+36 |     from pydantic.errors import MissingError
+37 |     from pydantic.fields import (  # type: ignore[attr-defined]
+38 |         SHAPE_FROZENSET,
+   |         ^^^^^^^^^^^^^^^
+39 |         SHAPE_LIST,
+40 |         SHAPE_SEQUENCE,
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_LIST`
+  --> fastapi/fastapi/_compat/v1.py:39:9
+   |
+37 |     from pydantic.fields import (  # type: ignore[attr-defined]
+38 |         SHAPE_FROZENSET,
+39 |         SHAPE_LIST,
+   |         ^^^^^^^^^^
+40 |         SHAPE_SEQUENCE,
+41 |         SHAPE_SET,
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_SEQUENCE`
+  --> fastapi/fastapi/_compat/v1.py:40:9
+   |
+38 |         SHAPE_FROZENSET,
+39 |         SHAPE_LIST,
+40 |         SHAPE_SEQUENCE,
+   |         ^^^^^^^^^^^^^^
+41 |         SHAPE_SET,
+42 |         SHAPE_SINGLETON,
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_SET`
+  --> fastapi/fastapi/_compat/v1.py:41:9
+   |
+39 |         SHAPE_LIST,
+40 |         SHAPE_SEQUENCE,
+41 |         SHAPE_SET,
+   |         ^^^^^^^^^
+42 |         SHAPE_SINGLETON,
+43 |         SHAPE_TUPLE,
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_SINGLETON`
+  --> fastapi/fastapi/_compat/v1.py:42:9
+   |
+40 |         SHAPE_SEQUENCE,
+41 |         SHAPE_SET,
+42 |         SHAPE_SINGLETON,
+   |         ^^^^^^^^^^^^^^^
+43 |         SHAPE_TUPLE,
+44 |         SHAPE_TUPLE_ELLIPSIS,
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_TUPLE`
+  --> fastapi/fastapi/_compat/v1.py:43:9
+   |
+41 |         SHAPE_SET,
+42 |         SHAPE_SINGLETON,
+43 |         SHAPE_TUPLE,
+   |         ^^^^^^^^^^^
+44 |         SHAPE_TUPLE_ELLIPSIS,
+45 |     )
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `SHAPE_TUPLE_ELLIPSIS`
+  --> fastapi/fastapi/_compat/v1.py:44:9
+   |
+42 |         SHAPE_SINGLETON,
+43 |         SHAPE_TUPLE,
+44 |         SHAPE_TUPLE_ELLIPSIS,
+   |         ^^^^^^^^^^^^^^^^^^^^
+45 |     )
+46 |     from pydantic.fields import FieldInfo as FieldInfo
+   |
+info: rule `unresolved-import` is enabled by default
+
+error[unresolved-import]: Module `pydantic.fields` has no member `UndefinedType`
+  --> fastapi/fastapi/_compat/v1.py:50:9
+   |
+48 |     from pydantic.fields import Undefined as Undefined  # type: ignore[attr-defined]
+49 |     from pydantic.fields import (  # type: ignore[attr-defined]
+50 |         UndefinedType as UndefinedType,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+51 |     )
+52 |     from pydantic.networks import AnyUrl as AnyUrl
+   |
+info: rule `unresolved-import` is enabled by default
+
+warning[deprecated]: The function `eval_type_lenient` is deprecated
+  --> fastapi/fastapi/_compat/v2.py:28:46
+   |
+26 |     GetJsonSchemaHandler as GetJsonSchemaHandler,
+27 | )
+28 | from pydantic._internal._typing_extra import eval_type_lenient
+   |                                              ^^^^^^^^^^^^^^^^^ `eval_type_lenient` is deprecated, use `try_eval_type` instead.
+29 | from pydantic._internal._utils import lenient_issubclass as lenient_issubclass
+30 | from pydantic.fields import FieldInfo as FieldInfo
+   |
+info: rule `deprecated` is enabled by default
+
+warning[deprecated]: The function `general_plain_validator_function` is deprecated
+  --> fastapi/fastapi/_compat/v2.py:44:9
+   |
+42 | except ImportError:  # pragma: no cover
+43 |     from pydantic_core.core_schema import (
+44 |         general_plain_validator_function as with_info_plain_validator_function,  # noqa: F401
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `general_plain_validator_function` is deprecated, use `with_info_plain_validator_function` instead.
+45 |     )
+   |
+info: rule `deprecated` is enabled by default
+
+warning[deprecated]: The function `eval_type_lenient` is deprecated
+  --> fastapi/fastapi/_compat/v2.py:50:23
+   |
+48 | Undefined = PydanticUndefined
+49 | UndefinedType = PydanticUndefinedType
+50 | evaluate_forwardref = eval_type_lenient
+   |                       ^^^^^^^^^^^^^^^^^ `eval_type_lenient` is deprecated, use `try_eval_type` instead.
+51 | Validator = Any
+   |
+info: rule `deprecated` is enabled by default
+
+error[invalid-type-form]: Special form `typing.Annotated` expected at least 2 arguments (one type and at least one metadata element)
+   --> fastapi/fastapi/_compat/v2.py:104:17
+    |
+102 |             )
+103 |             self._type_adapter: TypeAdapter[Any] = TypeAdapter(
+104 |                 Annotated[annotated_args],
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+105 |                 config=self.config,
+106 |             )
+    |
+info: rule `invalid-type-form` is enabled by default
+
+error[invalid-argument-type]: Argument to bound method `generate_definitions` is incorrect
+   --> fastapi/fastapi/_compat/v2.py:264:72
+    |
+262 |         for field in list(fields) + list(unique_flat_model_fields)
+263 |     ]
+264 |     field_mapping, definitions = schema_generator.generate_definitions(inputs=inputs)
+    |                                                                        ^^^^^^^^^^^^^ Expected `Sequence[tuple[Unknown, Literal["validation", "serialization"], InvalidSchema | AnySchema | NoneSchema | ... omitted 49 union elements]]`, found `list[tuple[Unknown, Unknown | str, Unknown] | Unknown]`
+265 |     for item_def in cast(Dict[str, Dict[str, Any]], definitions).values():
+266 |         if "description" in item_def:
+    |
+info: Method defined here
+   --> venv/lib/python3.11/site-packages/pydantic/json_schema.py:345:9
+    |
+343 |         return mapping
+344 |
+345 |     def generate_definitions(
+    |         ^^^^^^^^^^^^^^^^^^^^
+346 |         self, inputs: Sequence[tuple[JsonSchemaKeyT, JsonSchemaMode, core_schema.CoreSchema]]
+    |               ------------------------------------------------------------------------------- Parameter declared here
+347 |     ) -> tuple[dict[tuple[JsonSchemaKeyT, JsonSchemaMode], JsonSchemaValue], dict[DefsRef, JsonSchemaValue]]:
+348 |         """Generates JSON schema definitions from a list of core schemas, pairing the generated definitions with a
+    |
+info: rule `invalid-argument-type` is enabled by default
+
+error[no-matching-overload]: No overload of bound method `setdefault` matches arguments
+   --> fastapi/fastapi/applications.py:990:9
+    |
+988 |               RequestValidationError, request_validation_exception_handler
+989 |           )
+990 | /         self.exception_handlers.setdefault(
+991 | |             WebSocketRequestValidationError,
+992 | |             # Starlette still has incorrect type specification for the handlers
+993 | |             websocket_request_validation_exception_handler,  # type: ignore
+994 | |         )
+    | |_________^
+995 |
+996 |           self.user_middleware: List[Middleware] = (
+    |
+info: First overload defined here
+    --> stdlib/typing.pyi:1317:9
+     |
+1315 |     # -- weakref.WeakKeyDictionary.setdefault
+1316 |     @overload
+1317 |     def setdefault(self: MutableMapping[_KT, _T | None], key: _KT, default: None = None, /) -> _T | None:
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1318 |         """D.setdefault(k[,d]) -> D.get(k,d), also set D[k]=d if k not in D"""
+     |
+info: Possible overloads for bound method `setdefault`:
+info:   (self: MutableMapping[_KT@MutableMapping, _T@setdefault | None], key: _KT@MutableMapping, default: None = None, /) -> _T@setdefault | None
+info:   (self, key: _KT@MutableMapping, default: _VT@MutableMapping, /) -> _VT@MutableMapping
+info: rule `no-matching-overload` is enabled by default
+
+error[invalid-argument-type]: Argument to bound method `__init__` is incorrect
+    --> fastapi/fastapi/applications.py:1016:25
+     |
+1015 |         middleware = (
+1016 |             [Middleware(ServerErrorMiddleware, handler=error_handler, debug=debug)]
+     |                         ^^^^^^^^^^^^^^^^^^^^^ Expected `_MiddlewareFactory[(...)]`, found `<class 'ServerErrorMiddleware'>`
+1017 |             + self.user_middleware
+1018 |             + [
+     |
+info: Method defined here
+  --> venv/lib/python3.11/site-packages/starlette/middleware/__init__.py:22:9
+   |
+21 | class Middleware:
+22 |     def __init__(self, cls: _MiddlewareFactory[P], *args: P.args, **kwargs: P.kwargs) -> None:
+   |         ^^^^^^^^       -------------------------- Parameter declared here
+23 |         self.cls = cls
+24 |         self.args = args
+   |
+info: rule `invalid-argument-type` is enabled by default
+
+error[invalid-argument-type]: Argument to bound method `__init__` is incorrect
+    --> fastapi/fastapi/applications.py:1020:21
+     |
+1018 |             + [
+1019 |                 Middleware(
+1020 |                     ExceptionMiddleware, handlers=exception_handlers, debug=debug
+     |                     ^^^^^^^^^^^^^^^^^^^ Expected `_MiddlewareFactory[(...)]`, found `<class 'ExceptionMiddleware'>`
+1021 |                 ),
+1022 |                 # Add FastAPI-specific AsyncExitStackMiddleware for closing files.
+     |
+info: Method defined here
+  --> venv/lib/python3.11/site-packages/starlette/middleware/__init__.py:22:9
+   |
+21 | class Middleware:
+22 |     def __init__(self, cls: _MiddlewareFactory[P], *args: P.args, **kwargs: P.kwargs) -> None:
+   |         ^^^^^^^^       -------------------------- Parameter declared here
+23 |         self.cls = cls
+24 |         self.args = args
+   |
+info: rule `invalid-argument-type` is enabled by default
+
+error[invalid-argument-type]: Argument to bound method `__init__` is incorrect
+    --> fastapi/fastapi/applications.py:1041:28
+     |
+1039 |                 # This is currently not needed, only for closing files, but used to be
+1040 |                 # important when dependencies with yield were closed here.
+1041 |                 Middleware(AsyncExitStackMiddleware),
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^ Expected `_MiddlewareFactory[(...)]`, found `<class 'AsyncExitStackMiddleware'>`
+1042 |             ]
+1043 |         )
+     |
+info: Method defined here
+  --> venv/lib/python3.11/site-packages/starlette/middleware/__init__.py:22:9
+   |
+21 | class Middleware:
+22 |     def __init__(self, cls: _MiddlewareFactory[P], *args: P.args, **kwargs: P.kwargs) -> None:
+   |         ^^^^^^^^       -------------------------- Parameter declared here
+23 |         self.cls = cls
+24 |         self.args = args
+   |
+info: rule `invalid-argument-type` is enabled by default
+
+warning[deprecated]: The function `on_event` is deprecated
+    --> fastapi/fastapi/applications.py:4580:28
+     |
+4578 |         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/#alternative-events-deprecated).
+4579 |         """
+4580 |         return self.router.on_event(event_type)
+     |                            ^^^^^^^^ 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+4581 |
+4582 |     def middleware(
+     |
+info: rule `deprecated` is enabled by default
+
+error[invalid-argument-type]: Argument to bound method `add_middleware` is incorrect
+    --> fastapi/fastapi/applications.py:4623:33
+     |
+4622 |         def decorator(func: DecoratedCallable) -> DecoratedCallable:
+4623 |             self.add_middleware(BaseHTTPMiddleware, dispatch=func)
+     |                                 ^^^^^^^^^^^^^^^^^^ Expected `_MiddlewareFactory[(...)]`, found `<class 'BaseHTTPMiddleware'>`
+4624 |             return func
+     |
+info: Method defined here
+   --> venv/lib/python3.11/site-packages/starlette/applications.py:118:9
+    |
+116 |         self.router.host(host, app=app, name=name)  # pragma: no cover
+117 |
+118 |     def add_middleware(
+    |         ^^^^^^^^^^^^^^
+119 |         self,
+120 |         middleware_class: _MiddlewareFactory[P],
+    |         --------------------------------------- Parameter declared here
+121 |         *args: P.args,
+122 |         **kwargs: P.kwargs,
+    |
+info: rule `invalid-argument-type` is enabled by default
+
+error[invalid-method-override]: Invalid override of method `add_task`
+  --> fastapi/fastapi/background.py:39:9
+   |
+37 |       """
+38 |
+39 |       def add_task(
+   |  _________^
+40 | |         self,
+41 | |         func: Annotated[
+42 | |             Callable[P, Any],
+43 | |             Doc(
+44 | |                 """
+45 | |                 The function to call after the response is sent.
+46 | |
+47 | |                 It can be a regular `def` function or an `async def` function.
+48 | |                 """
+49 | |             ),
+50 | |         ],
+51 | |         *args: P.args,
+52 | |         **kwargs: P.kwargs,
+53 | |     ) -> None:
+   | |_____________^ Definition is incompatible with `starlette.background.BackgroundTasks.add_task`
+54 |           """
+55 |           Add a function to be called in the background after the response is sent.
+   |
+  ::: venv/lib/python3.11/site-packages/starlette/background.py:30:9
+   |
+28 |           self.tasks = list(tasks) if tasks else []
+29 |
+30 |       def add_task(self, func: Callable[P, Any], *args: P.args, **kwargs: P.kwargs) -> None:
+   |           --------------------------------------------------------------------------------- `starlette.background.BackgroundTasks.add_task` defined here
+31 |           task = BackgroundTask(func, *args, **kwargs)
+32 |           self.tasks.append(task)
+   |
+info: This violates the Liskov Substitution Principle
+info: rule `invalid-method-override` is enabled by default
+
+error[unresolved-attribute]: Object of type `((...) -> Any) & ~AlwaysFalsy` has no attribute `__name__`
+   --> fastapi/fastapi/dependencies/utils.py:303:40
+    |
+301 |                 assert dependant.call
+302 |                 raise DependencyScopeError(
+303 |                     f'The dependency "{dependant.call.__name__}" has a scope of '
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^
+304 |                     '"request", it cannot depend on dependencies with scope "function".'
+305 |                 )
+    |
+info: rule `unresolved-attribute` is enabled by default
+
+error[invalid-argument-type]: Argument to function `create_model_field` is incorrect
+   --> fastapi/fastapi/dependencies/utils.py:538:13
+    |
+536 |             required=field_info.default
+537 |             in (RequiredParam, may_v1.RequiredParam, Undefined),
+538 |             field_info=field_info,
+    |             ^^^^^^^^^^^^^^^^^^^^^ Expected `FieldInfo | None`, found `FieldInfo | FieldInfo | Body`
+539 |         )
+540 |         if is_path_param:
+    |
+info: Union elements `FieldInfo` and `Body` are not assignable to `FieldInfo | None`
+info: Function defined here
+  --> fastapi/fastapi/utils.py:76:5
+   |
+76 | def create_model_field(
+   |     ^^^^^^^^^^^^^^^^^^
+77 |     name: str,
+78 |     type_: Any,
+   |
+  ::: fastapi/fastapi/utils.py:83:5
+   |
+81 |     required: Union[bool, UndefinedType] = Undefined,
+82 |     model_config: Union[Type[BaseConfig], None] = None,
+83 |     field_info: Optional[FieldInfo] = None,
+   |     -------------------------------------- Parameter declared here
+84 |     alias: Optional[str] = None,
+85 |     mode: Literal["validation", "serialization"] = "validation",
+   |
+info: rule `invalid-argument-type` is enabled by default
+
+error[invalid-argument-type]: Argument to bound method `getlist` is incorrect
+   --> fastapi/fastapi/dependencies/utils.py:757:32
+    |
+755 |     alias = alias or field.alias
+756 |     if is_sequence_field(field) and isinstance(values, (ImmutableMultiDict, Headers)):
+757 |         value = values.getlist(alias)
+    |                                ^^^^^ Expected `Never`, found `str`
+758 |     else:
+759 |         value = values.get(alias, None)
+    |
+info: Method defined here
+   --> venv/lib/python3.11/site-packages/starlette/datastructures.py:286:9
+    |
+284 |         self._list = _items
+285 |
+286 |     def getlist(self, key: Any) -> list[_CovariantValueType]:
+    |         ^^^^^^^       -------- Parameter declared here
+287 |         return [item_value for item_key, item_value in self._list if item_key == key]
+    |
+info: Union variant `bound method Top[ImmutableMultiDict[Unknown, object]].getlist(key: Never) -> list[object]` is incompatible with this call site
+info: Attempted to call union type `(bound method Top[ImmutableMultiDict[Unknown, object]].getlist(key: Never) -> list[object]) | (bound method Headers.getlist(key: str) -> list[str])`
+info: rule `invalid-argument-type` is enabled by default
+
+error[call-non-callable]: Object of type `object` is not callable
+   --> fastapi/fastapi/dependencies/utils.py:825:25
+    |
+823 |         if key not in processed_keys:
+824 |             if hasattr(received_params, "getlist"):
+825 |                 value = received_params.getlist(key)
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+826 |                 if isinstance(value, list) and (len(value) == 1):
+827 |                     params_to_process[key] = value[0]
+    |
+info: rule `call-non-callable` is enabled by default
+
+error[invalid-argument-type]: Argument to function `create_model_field` is incorrect
+    --> fastapi/fastapi/dependencies/utils.py:1062:9
+     |
+1060 |         required=required,
+1061 |         alias="body",
+1062 |         field_info=BodyFieldInfo(**BodyFieldInfo_kwargs),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `FieldInfo | None`, found `Body | Body`
+1063 |     )
+1064 |     return final_field
+     |
+info: Element `Body` of this union is not assignable to `FieldInfo | None`
+info: Function defined here
+  --> fastapi/fastapi/utils.py:76:5
+   |
+76 | def create_model_field(
+   |     ^^^^^^^^^^^^^^^^^^
+77 |     name: str,
+78 |     type_: Any,
+   |
+  ::: fastapi/fastapi/utils.py:83:5
+   |
+81 |     required: Union[bool, UndefinedType] = Undefined,
+82 |     model_config: Union[Type[BaseConfig], None] = None,
+83 |     field_info: Optional[FieldInfo] = None,
+   |     -------------------------------------- Parameter declared here
+84 |     alias: Optional[str] = None,
+85 |     mode: Literal["validation", "serialization"] = "validation",
+   |
+info: rule `invalid-argument-type` is enabled by default
+
+warning[deprecated]: The class `Color` is deprecated
+  --> fastapi/fastapi/encoders.py:24:28
+   |
+22 | from fastapi.types import IncEx
+23 | from pydantic import BaseModel
+24 | from pydantic.color import Color
+   |                            ^^^^^ The `Color` class is deprecated, use `pydantic_extra_types` instead. See https://docs.pydantic.dev/latest/api/pydantic_extra_types_color/.
+25 | from pydantic.networks import AnyUrl, NameEmail
+26 | from pydantic.types import SecretBytes, SecretStr
+   |
+info: rule `deprecated` is enabled by default
+
+warning[deprecated]: The class `Color` is deprecated
+  --> fastapi/fastapi/encoders.py:66:5
+   |
+64 | ENCODERS_BY_TYPE: Dict[Type[Any], Callable[[Any], Any]] = {
+65 |     bytes: lambda o: o.decode(),
+66 |     Color: str,
+   |     ^^^^^ The `Color` class is deprecated, use `pydantic_extra_types` instead. See https://docs.pydantic.dev/latest/api/pydantic_extra_types_color/.
+67 |     may_v1.Color: str,
+68 |     datetime.date: isoformat,
+   |
+info: rule `deprecated` is enabled by default
+
+warning[possibly-missing-attribute]: Attribute `__name__` may be missing on object of type `Unknown | ((...) -> Any)`
+   --> fastapi/fastapi/openapi/utils.py:246:18
+    |
+244 |         message = (
+245 |             f"Duplicate Operation ID {operation_id} for function "
+246 |             + f"{route.endpoint.__name__}"
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+247 |         )
+248 |         file_name = getattr(route.endpoint, "__globals__", {}).get("__file__")
+    |
+info: rule `possibly-missing-attribute` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+  --> fastapi/fastapi/param_functions.py:25:5
+   |
+23 |       ] = ...,
+24 |       *,
+25 | /     default_factory: Annotated[
+26 | |         Union[Callable[[], Any], None],
+27 | |         Doc(
+28 | |             """
+29 | |             A callable to generate the default value.
+30 | |
+31 | |             This doesn't affect `Path` parameters as the value is always required.
+32 | |             The parameter is available only for compatibility.
+33 | |             """
+34 | |         ),
+35 | |     ] = _Unset,
+   | |______________^
+36 |       alias: Annotated[
+37 |           Optional[str],
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/param_functions.py:48:5
+   |
+46 |           ),
+47 |       ] = None,
+48 | /     alias_priority: Annotated[
+49 | |         Union[int, None],
+50 | |         Doc(
+51 | |             """
+52 | |             Priority of the alias. This affects whether an alias generator is used.
+53 | |             """
+54 | |         ),
+55 | |     ] = _Unset,
+   | |______________^
+56 |       # TODO: update when deprecating Pydantic v1, import these types
+57 |       # validation_alias: str | AliasPath | AliasChoices | None
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/param_functions.py:171:5
+    |
+169 |           ),
+170 |       ] = None,
+171 | /     strict: Annotated[
+172 | |         Union[bool, None],
+173 | |         Doc(
+174 | |             """
+175 | |             If `True`, strict validation is applied to the field.
+176 | |             """
+177 | |         ),
+178 | |     ] = _Unset,
+    | |______________^
+179 |       multiple_of: Annotated[
+180 |           Union[float, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/param_functions.py:179:5
+    |
+177 |           ),
+178 |       ] = _Unset,
+179 | /     multiple_of: Annotated[
+180 | |         Union[float, None],
+181 | |         Doc(
+182 | |             """
+183 | |             Value must be a multiple of this. Only applicable to numbers.
+184 | |             """
+185 | |         ),
+186 | |     ] = _Unset,
+    | |______________^
+187 |       allow_inf_nan: Annotated[
+188 |           Union[bool, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/param_functions.py:187:5
+    |
+185 |           ),
+186 |       ] = _Unset,
+187 | /     allow_inf_nan: Annotated[
+188 | |         Union[bool, None],
+189 | |         Doc(
+190 | |             """
+191 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+192 | |             """
+193 | |         ),
+194 | |     ] = _Unset,
+    | |______________^
+195 |       max_digits: Annotated[
+196 |           Union[int, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:195:5
+    |
+193 |           ),
+194 |       ] = _Unset,
+195 | /     max_digits: Annotated[
+196 | |         Union[int, None],
+197 | |         Doc(
+198 | |             """
+199 | |             Maximum number of allow digits for strings.
+200 | |             """
+201 | |         ),
+202 | |     ] = _Unset,
+    | |______________^
+203 |       decimal_places: Annotated[
+204 |           Union[int, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:203:5
+    |
+201 |           ),
+202 |       ] = _Unset,
+203 | /     decimal_places: Annotated[
+204 | |         Union[int, None],
+205 | |         Doc(
+206 | |             """
+207 | |             Maximum number of decimal places allowed for numbers.
+208 | |             """
+209 | |         ),
+210 | |     ] = _Unset,
+    | |______________^
+211 |       examples: Annotated[
+212 |           Optional[List[Any]],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/param_functions.py:350:5
+    |
+348 |       ] = Undefined,
+349 |       *,
+350 | /     default_factory: Annotated[
+351 | |         Union[Callable[[], Any], None],
+352 | |         Doc(
+353 | |             """
+354 | |             A callable to generate the default value.
+355 | |
+356 | |             This doesn't affect `Path` parameters as the value is always required.
+357 | |             The parameter is available only for compatibility.
+358 | |             """
+359 | |         ),
+360 | |     ] = _Unset,
+    | |______________^
+361 |       alias: Annotated[
+362 |           Optional[str],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:373:5
+    |
+371 |           ),
+372 |       ] = None,
+373 | /     alias_priority: Annotated[
+374 | |         Union[int, None],
+375 | |         Doc(
+376 | |             """
+377 | |             Priority of the alias. This affects whether an alias generator is used.
+378 | |             """
+379 | |         ),
+380 | |     ] = _Unset,
+    | |______________^
+381 |       # TODO: update when deprecating Pydantic v1, import these types
+382 |       # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/param_functions.py:496:5
+    |
+494 |           ),
+495 |       ] = None,
+496 | /     strict: Annotated[
+497 | |         Union[bool, None],
+498 | |         Doc(
+499 | |             """
+500 | |             If `True`, strict validation is applied to the field.
+501 | |             """
+502 | |         ),
+503 | |     ] = _Unset,
+    | |______________^
+504 |       multiple_of: Annotated[
+505 |           Union[float, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/param_functions.py:504:5
+    |
+502 |           ),
+503 |       ] = _Unset,
+504 | /     multiple_of: Annotated[
+505 | |         Union[float, None],
+506 | |         Doc(
+507 | |             """
+508 | |             Value must be a multiple of this. Only applicable to numbers.
+509 | |             """
+510 | |         ),
+511 | |     ] = _Unset,
+    | |______________^
+512 |       allow_inf_nan: Annotated[
+513 |           Union[bool, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/param_functions.py:512:5
+    |
+510 |           ),
+511 |       ] = _Unset,
+512 | /     allow_inf_nan: Annotated[
+513 | |         Union[bool, None],
+514 | |         Doc(
+515 | |             """
+516 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+517 | |             """
+518 | |         ),
+519 | |     ] = _Unset,
+    | |______________^
+520 |       max_digits: Annotated[
+521 |           Union[int, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:520:5
+    |
+518 |           ),
+519 |       ] = _Unset,
+520 | /     max_digits: Annotated[
+521 | |         Union[int, None],
+522 | |         Doc(
+523 | |             """
+524 | |             Maximum number of allow digits for strings.
+525 | |             """
+526 | |         ),
+527 | |     ] = _Unset,
+    | |______________^
+528 |       decimal_places: Annotated[
+529 |           Union[int, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:528:5
+    |
+526 |           ),
+527 |       ] = _Unset,
+528 | /     decimal_places: Annotated[
+529 | |         Union[int, None],
+530 | |         Doc(
+531 | |             """
+532 | |             Maximum number of decimal places allowed for numbers.
+533 | |             """
+534 | |         ),
+535 | |     ] = _Unset,
+    | |______________^
+536 |       examples: Annotated[
+537 |           Optional[List[Any]],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/param_functions.py:654:5
+    |
+652 |       ] = Undefined,
+653 |       *,
+654 | /     default_factory: Annotated[
+655 | |         Union[Callable[[], Any], None],
+656 | |         Doc(
+657 | |             """
+658 | |             A callable to generate the default value.
+659 | |
+660 | |             This doesn't affect `Path` parameters as the value is always required.
+661 | |             The parameter is available only for compatibility.
+662 | |             """
+663 | |         ),
+664 | |     ] = _Unset,
+    | |______________^
+665 |       alias: Annotated[
+666 |           Optional[str],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:677:5
+    |
+675 |           ),
+676 |       ] = None,
+677 | /     alias_priority: Annotated[
+678 | |         Union[int, None],
+679 | |         Doc(
+680 | |             """
+681 | |             Priority of the alias. This affects whether an alias generator is used.
+682 | |             """
+683 | |         ),
+684 | |     ] = _Unset,
+    | |______________^
+685 |       # TODO: update when deprecating Pydantic v1, import these types
+686 |       # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/param_functions.py:811:5
+    |
+809 |           ),
+810 |       ] = None,
+811 | /     strict: Annotated[
+812 | |         Union[bool, None],
+813 | |         Doc(
+814 | |             """
+815 | |             If `True`, strict validation is applied to the field.
+816 | |             """
+817 | |         ),
+818 | |     ] = _Unset,
+    | |______________^
+819 |       multiple_of: Annotated[
+820 |           Union[float, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/param_functions.py:819:5
+    |
+817 |           ),
+818 |       ] = _Unset,
+819 | /     multiple_of: Annotated[
+820 | |         Union[float, None],
+821 | |         Doc(
+822 | |             """
+823 | |             Value must be a multiple of this. Only applicable to numbers.
+824 | |             """
+825 | |         ),
+826 | |     ] = _Unset,
+    | |______________^
+827 |       allow_inf_nan: Annotated[
+828 |           Union[bool, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/param_functions.py:827:5
+    |
+825 |           ),
+826 |       ] = _Unset,
+827 | /     allow_inf_nan: Annotated[
+828 | |         Union[bool, None],
+829 | |         Doc(
+830 | |             """
+831 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+832 | |             """
+833 | |         ),
+834 | |     ] = _Unset,
+    | |______________^
+835 |       max_digits: Annotated[
+836 |           Union[int, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:835:5
+    |
+833 |           ),
+834 |       ] = _Unset,
+835 | /     max_digits: Annotated[
+836 | |         Union[int, None],
+837 | |         Doc(
+838 | |             """
+839 | |             Maximum number of allow digits for strings.
+840 | |             """
+841 | |         ),
+842 | |     ] = _Unset,
+    | |______________^
+843 |       decimal_places: Annotated[
+844 |           Union[int, None],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/param_functions.py:843:5
+    |
+841 |           ),
+842 |       ] = _Unset,
+843 | /     decimal_places: Annotated[
+844 | |         Union[int, None],
+845 | |         Doc(
+846 | |             """
+847 | |             Maximum number of decimal places allowed for numbers.
+848 | |             """
+849 | |         ),
+850 | |     ] = _Unset,
+    | |______________^
+851 |       examples: Annotated[
+852 |           Optional[List[Any]],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/param_functions.py:970:5
+    |
+968 |       ] = Undefined,
+969 |       *,
+970 | /     default_factory: Annotated[
+971 | |         Union[Callable[[], Any], None],
+972 | |         Doc(
+973 | |             """
+974 | |             A callable to generate the default value.
+975 | |
+976 | |             This doesn't affect `Path` parameters as the value is always required.
+977 | |             The parameter is available only for compatibility.
+978 | |             """
+979 | |         ),
+980 | |     ] = _Unset,
+    | |______________^
+981 |       alias: Annotated[
+982 |           Optional[str],
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:993:5
+     |
+ 991 |           ),
+ 992 |       ] = None,
+ 993 | /     alias_priority: Annotated[
+ 994 | |         Union[int, None],
+ 995 | |         Doc(
+ 996 | |             """
+ 997 | |             Priority of the alias. This affects whether an alias generator is used.
+ 998 | |             """
+ 999 | |         ),
+1000 | |     ] = _Unset,
+     | |______________^
+1001 |       # TODO: update when deprecating Pydantic v1, import these types
+1002 |       # validation_alias: str | AliasPath | AliasChoices | None
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:1116:5
+     |
+1114 |           ),
+1115 |       ] = None,
+1116 | /     strict: Annotated[
+1117 | |         Union[bool, None],
+1118 | |         Doc(
+1119 | |             """
+1120 | |             If `True`, strict validation is applied to the field.
+1121 | |             """
+1122 | |         ),
+1123 | |     ] = _Unset,
+     | |______________^
+1124 |       multiple_of: Annotated[
+1125 |           Union[float, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+    --> fastapi/fastapi/param_functions.py:1124:5
+     |
+1122 |           ),
+1123 |       ] = _Unset,
+1124 | /     multiple_of: Annotated[
+1125 | |         Union[float, None],
+1126 | |         Doc(
+1127 | |             """
+1128 | |             Value must be a multiple of this. Only applicable to numbers.
+1129 | |             """
+1130 | |         ),
+1131 | |     ] = _Unset,
+     | |______________^
+1132 |       allow_inf_nan: Annotated[
+1133 |           Union[bool, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:1132:5
+     |
+1130 |           ),
+1131 |       ] = _Unset,
+1132 | /     allow_inf_nan: Annotated[
+1133 | |         Union[bool, None],
+1134 | |         Doc(
+1135 | |             """
+1136 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+1137 | |             """
+1138 | |         ),
+1139 | |     ] = _Unset,
+     | |______________^
+1140 |       max_digits: Annotated[
+1141 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1140:5
+     |
+1138 |           ),
+1139 |       ] = _Unset,
+1140 | /     max_digits: Annotated[
+1141 | |         Union[int, None],
+1142 | |         Doc(
+1143 | |             """
+1144 | |             Maximum number of allow digits for strings.
+1145 | |             """
+1146 | |         ),
+1147 | |     ] = _Unset,
+     | |______________^
+1148 |       decimal_places: Annotated[
+1149 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1148:5
+     |
+1146 |           ),
+1147 |       ] = _Unset,
+1148 | /     decimal_places: Annotated[
+1149 | |         Union[int, None],
+1150 | |         Doc(
+1151 | |             """
+1152 | |             Maximum number of decimal places allowed for numbers.
+1153 | |             """
+1154 | |         ),
+1155 | |     ] = _Unset,
+     | |______________^
+1156 |       examples: Annotated[
+1157 |           Optional[List[Any]],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+    --> fastapi/fastapi/param_functions.py:1274:5
+     |
+1272 |       ] = Undefined,
+1273 |       *,
+1274 | /     default_factory: Annotated[
+1275 | |         Union[Callable[[], Any], None],
+1276 | |         Doc(
+1277 | |             """
+1278 | |             A callable to generate the default value.
+1279 | |
+1280 | |             This doesn't affect `Path` parameters as the value is always required.
+1281 | |             The parameter is available only for compatibility.
+1282 | |             """
+1283 | |         ),
+1284 | |     ] = _Unset,
+     | |______________^
+1285 |       embed: Annotated[
+1286 |           Union[bool, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1320:5
+     |
+1318 |           ),
+1319 |       ] = None,
+1320 | /     alias_priority: Annotated[
+1321 | |         Union[int, None],
+1322 | |         Doc(
+1323 | |             """
+1324 | |             Priority of the alias. This affects whether an alias generator is used.
+1325 | |             """
+1326 | |         ),
+1327 | |     ] = _Unset,
+     | |______________^
+1328 |       # TODO: update when deprecating Pydantic v1, import these types
+1329 |       # validation_alias: str | AliasPath | AliasChoices | None
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:1443:5
+     |
+1441 |           ),
+1442 |       ] = None,
+1443 | /     strict: Annotated[
+1444 | |         Union[bool, None],
+1445 | |         Doc(
+1446 | |             """
+1447 | |             If `True`, strict validation is applied to the field.
+1448 | |             """
+1449 | |         ),
+1450 | |     ] = _Unset,
+     | |______________^
+1451 |       multiple_of: Annotated[
+1452 |           Union[float, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+    --> fastapi/fastapi/param_functions.py:1451:5
+     |
+1449 |           ),
+1450 |       ] = _Unset,
+1451 | /     multiple_of: Annotated[
+1452 | |         Union[float, None],
+1453 | |         Doc(
+1454 | |             """
+1455 | |             Value must be a multiple of this. Only applicable to numbers.
+1456 | |             """
+1457 | |         ),
+1458 | |     ] = _Unset,
+     | |______________^
+1459 |       allow_inf_nan: Annotated[
+1460 |           Union[bool, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:1459:5
+     |
+1457 |           ),
+1458 |       ] = _Unset,
+1459 | /     allow_inf_nan: Annotated[
+1460 | |         Union[bool, None],
+1461 | |         Doc(
+1462 | |             """
+1463 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+1464 | |             """
+1465 | |         ),
+1466 | |     ] = _Unset,
+     | |______________^
+1467 |       max_digits: Annotated[
+1468 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1467:5
+     |
+1465 |           ),
+1466 |       ] = _Unset,
+1467 | /     max_digits: Annotated[
+1468 | |         Union[int, None],
+1469 | |         Doc(
+1470 | |             """
+1471 | |             Maximum number of allow digits for strings.
+1472 | |             """
+1473 | |         ),
+1474 | |     ] = _Unset,
+     | |______________^
+1475 |       decimal_places: Annotated[
+1476 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1475:5
+     |
+1473 |           ),
+1474 |       ] = _Unset,
+1475 | /     decimal_places: Annotated[
+1476 | |         Union[int, None],
+1477 | |         Doc(
+1478 | |             """
+1479 | |             Maximum number of decimal places allowed for numbers.
+1480 | |             """
+1481 | |         ),
+1482 | |     ] = _Unset,
+     | |______________^
+1483 |       examples: Annotated[
+1484 |           Optional[List[Any]],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+    --> fastapi/fastapi/param_functions.py:1603:5
+     |
+1601 |       ] = Undefined,
+1602 |       *,
+1603 | /     default_factory: Annotated[
+1604 | |         Union[Callable[[], Any], None],
+1605 | |         Doc(
+1606 | |             """
+1607 | |             A callable to generate the default value.
+1608 | |
+1609 | |             This doesn't affect `Path` parameters as the value is always required.
+1610 | |             The parameter is available only for compatibility.
+1611 | |             """
+1612 | |         ),
+1613 | |     ] = _Unset,
+     | |______________^
+1614 |       media_type: Annotated[
+1615 |           str,
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1635:5
+     |
+1633 |           ),
+1634 |       ] = None,
+1635 | /     alias_priority: Annotated[
+1636 | |         Union[int, None],
+1637 | |         Doc(
+1638 | |             """
+1639 | |             Priority of the alias. This affects whether an alias generator is used.
+1640 | |             """
+1641 | |         ),
+1642 | |     ] = _Unset,
+     | |______________^
+1643 |       # TODO: update when deprecating Pydantic v1, import these types
+1644 |       # validation_alias: str | AliasPath | AliasChoices | None
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:1758:5
+     |
+1756 |           ),
+1757 |       ] = None,
+1758 | /     strict: Annotated[
+1759 | |         Union[bool, None],
+1760 | |         Doc(
+1761 | |             """
+1762 | |             If `True`, strict validation is applied to the field.
+1763 | |             """
+1764 | |         ),
+1765 | |     ] = _Unset,
+     | |______________^
+1766 |       multiple_of: Annotated[
+1767 |           Union[float, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+    --> fastapi/fastapi/param_functions.py:1766:5
+     |
+1764 |           ),
+1765 |       ] = _Unset,
+1766 | /     multiple_of: Annotated[
+1767 | |         Union[float, None],
+1768 | |         Doc(
+1769 | |             """
+1770 | |             Value must be a multiple of this. Only applicable to numbers.
+1771 | |             """
+1772 | |         ),
+1773 | |     ] = _Unset,
+     | |______________^
+1774 |       allow_inf_nan: Annotated[
+1775 |           Union[bool, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:1774:5
+     |
+1772 |           ),
+1773 |       ] = _Unset,
+1774 | /     allow_inf_nan: Annotated[
+1775 | |         Union[bool, None],
+1776 | |         Doc(
+1777 | |             """
+1778 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+1779 | |             """
+1780 | |         ),
+1781 | |     ] = _Unset,
+     | |______________^
+1782 |       max_digits: Annotated[
+1783 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1782:5
+     |
+1780 |           ),
+1781 |       ] = _Unset,
+1782 | /     max_digits: Annotated[
+1783 | |         Union[int, None],
+1784 | |         Doc(
+1785 | |             """
+1786 | |             Maximum number of allow digits for strings.
+1787 | |             """
+1788 | |         ),
+1789 | |     ] = _Unset,
+     | |______________^
+1790 |       decimal_places: Annotated[
+1791 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1790:5
+     |
+1788 |           ),
+1789 |       ] = _Unset,
+1790 | /     decimal_places: Annotated[
+1791 | |         Union[int, None],
+1792 | |         Doc(
+1793 | |             """
+1794 | |             Maximum number of decimal places allowed for numbers.
+1795 | |             """
+1796 | |         ),
+1797 | |     ] = _Unset,
+     | |______________^
+1798 |       examples: Annotated[
+1799 |           Optional[List[Any]],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+    --> fastapi/fastapi/param_functions.py:1917:5
+     |
+1915 |       ] = Undefined,
+1916 |       *,
+1917 | /     default_factory: Annotated[
+1918 | |         Union[Callable[[], Any], None],
+1919 | |         Doc(
+1920 | |             """
+1921 | |             A callable to generate the default value.
+1922 | |
+1923 | |             This doesn't affect `Path` parameters as the value is always required.
+1924 | |             The parameter is available only for compatibility.
+1925 | |             """
+1926 | |         ),
+1927 | |     ] = _Unset,
+     | |______________^
+1928 |       media_type: Annotated[
+1929 |           str,
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:1949:5
+     |
+1947 |           ),
+1948 |       ] = None,
+1949 | /     alias_priority: Annotated[
+1950 | |         Union[int, None],
+1951 | |         Doc(
+1952 | |             """
+1953 | |             Priority of the alias. This affects whether an alias generator is used.
+1954 | |             """
+1955 | |         ),
+1956 | |     ] = _Unset,
+     | |______________^
+1957 |       # TODO: update when deprecating Pydantic v1, import these types
+1958 |       # validation_alias: str | AliasPath | AliasChoices | None
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:2072:5
+     |
+2070 |           ),
+2071 |       ] = None,
+2072 | /     strict: Annotated[
+2073 | |         Union[bool, None],
+2074 | |         Doc(
+2075 | |             """
+2076 | |             If `True`, strict validation is applied to the field.
+2077 | |             """
+2078 | |         ),
+2079 | |     ] = _Unset,
+     | |______________^
+2080 |       multiple_of: Annotated[
+2081 |           Union[float, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+    --> fastapi/fastapi/param_functions.py:2080:5
+     |
+2078 |           ),
+2079 |       ] = _Unset,
+2080 | /     multiple_of: Annotated[
+2081 | |         Union[float, None],
+2082 | |         Doc(
+2083 | |             """
+2084 | |             Value must be a multiple of this. Only applicable to numbers.
+2085 | |             """
+2086 | |         ),
+2087 | |     ] = _Unset,
+     | |______________^
+2088 |       allow_inf_nan: Annotated[
+2089 |           Union[bool, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+    --> fastapi/fastapi/param_functions.py:2088:5
+     |
+2086 |           ),
+2087 |       ] = _Unset,
+2088 | /     allow_inf_nan: Annotated[
+2089 | |         Union[bool, None],
+2090 | |         Doc(
+2091 | |             """
+2092 | |             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+2093 | |             """
+2094 | |         ),
+2095 | |     ] = _Unset,
+     | |______________^
+2096 |       max_digits: Annotated[
+2097 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:2096:5
+     |
+2094 |           ),
+2095 |       ] = _Unset,
+2096 | /     max_digits: Annotated[
+2097 | |         Union[int, None],
+2098 | |         Doc(
+2099 | |             """
+2100 | |             Maximum number of allow digits for strings.
+2101 | |             """
+2102 | |         ),
+2103 | |     ] = _Unset,
+     | |______________^
+2104 |       decimal_places: Annotated[
+2105 |           Union[int, None],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+    --> fastapi/fastapi/param_functions.py:2104:5
+     |
+2102 |           ),
+2103 |       ] = _Unset,
+2104 | /     decimal_places: Annotated[
+2105 | |         Union[int, None],
+2106 | |         Doc(
+2107 | |             """
+2108 | |             Maximum number of decimal places allowed for numbers.
+2109 | |             """
+2110 | |         ),
+2111 | |     ] = _Unset,
+     | |______________^
+2112 |       examples: Annotated[
+2113 |           Optional[List[Any]],
+     |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+  --> fastapi/fastapi/params.py:33:9
+   |
+31 |         default: Any = Undefined,
+32 |         *,
+33 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+34 |         annotation: Optional[Any] = None,
+35 |         alias: Optional[str] = None,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/params.py:36:9
+   |
+34 |         annotation: Optional[Any] = None,
+35 |         alias: Optional[str] = None,
+36 |         alias_priority: Union[int, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+37 |         # TODO: update when deprecating Pydantic v1, import these types
+38 |         # validation_alias: str | AliasPath | AliasChoices | None
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+  --> fastapi/fastapi/params.py:57:9
+   |
+55 |         ] = None,
+56 |         discriminator: Union[str, None] = None,
+57 |         strict: Union[bool, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+58 |         multiple_of: Union[float, None] = _Unset,
+59 |         allow_inf_nan: Union[bool, None] = _Unset,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+  --> fastapi/fastapi/params.py:58:9
+   |
+56 |         discriminator: Union[str, None] = None,
+57 |         strict: Union[bool, None] = _Unset,
+58 |         multiple_of: Union[float, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+59 |         allow_inf_nan: Union[bool, None] = _Unset,
+60 |         max_digits: Union[int, None] = _Unset,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+  --> fastapi/fastapi/params.py:59:9
+   |
+57 |         strict: Union[bool, None] = _Unset,
+58 |         multiple_of: Union[float, None] = _Unset,
+59 |         allow_inf_nan: Union[bool, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+60 |         max_digits: Union[int, None] = _Unset,
+61 |         decimal_places: Union[int, None] = _Unset,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/params.py:60:9
+   |
+58 |         multiple_of: Union[float, None] = _Unset,
+59 |         allow_inf_nan: Union[bool, None] = _Unset,
+60 |         max_digits: Union[int, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+61 |         decimal_places: Union[int, None] = _Unset,
+62 |         examples: Optional[List[Any]] = None,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/params.py:61:9
+   |
+59 |         allow_inf_nan: Union[bool, None] = _Unset,
+60 |         max_digits: Union[int, None] = _Unset,
+61 |         decimal_places: Union[int, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+62 |         examples: Optional[List[Any]] = None,
+63 |         example: Annotated[
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:147:9
+    |
+145 |         default: Any = ...,
+146 |         *,
+147 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+148 |         annotation: Optional[Any] = None,
+149 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:150:9
+    |
+148 |         annotation: Optional[Any] = None,
+149 |         alias: Optional[str] = None,
+150 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+151 |         # TODO: update when deprecating Pydantic v1, import these types
+152 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:171:9
+    |
+169 |         ] = None,
+170 |         discriminator: Union[str, None] = None,
+171 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+172 |         multiple_of: Union[float, None] = _Unset,
+173 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:172:9
+    |
+170 |         discriminator: Union[str, None] = None,
+171 |         strict: Union[bool, None] = _Unset,
+172 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+173 |         allow_inf_nan: Union[bool, None] = _Unset,
+174 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:173:9
+    |
+171 |         strict: Union[bool, None] = _Unset,
+172 |         multiple_of: Union[float, None] = _Unset,
+173 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+174 |         max_digits: Union[int, None] = _Unset,
+175 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:174:9
+    |
+172 |         multiple_of: Union[float, None] = _Unset,
+173 |         allow_inf_nan: Union[bool, None] = _Unset,
+174 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+175 |         decimal_places: Union[int, None] = _Unset,
+176 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:175:9
+    |
+173 |         allow_inf_nan: Union[bool, None] = _Unset,
+174 |         max_digits: Union[int, None] = _Unset,
+175 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+176 |         examples: Optional[List[Any]] = None,
+177 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:233:9
+    |
+231 |         default: Any = Undefined,
+232 |         *,
+233 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+234 |         annotation: Optional[Any] = None,
+235 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:236:9
+    |
+234 |         annotation: Optional[Any] = None,
+235 |         alias: Optional[str] = None,
+236 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+237 |         # TODO: update when deprecating Pydantic v1, import these types
+238 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:257:9
+    |
+255 |         ] = None,
+256 |         discriminator: Union[str, None] = None,
+257 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+258 |         multiple_of: Union[float, None] = _Unset,
+259 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:258:9
+    |
+256 |         discriminator: Union[str, None] = None,
+257 |         strict: Union[bool, None] = _Unset,
+258 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+259 |         allow_inf_nan: Union[bool, None] = _Unset,
+260 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:259:9
+    |
+257 |         strict: Union[bool, None] = _Unset,
+258 |         multiple_of: Union[float, None] = _Unset,
+259 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+260 |         max_digits: Union[int, None] = _Unset,
+261 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:260:9
+    |
+258 |         multiple_of: Union[float, None] = _Unset,
+259 |         allow_inf_nan: Union[bool, None] = _Unset,
+260 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+261 |         decimal_places: Union[int, None] = _Unset,
+262 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:261:9
+    |
+259 |         allow_inf_nan: Union[bool, None] = _Unset,
+260 |         max_digits: Union[int, None] = _Unset,
+261 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+262 |         examples: Optional[List[Any]] = None,
+263 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:317:9
+    |
+315 |         default: Any = Undefined,
+316 |         *,
+317 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+318 |         annotation: Optional[Any] = None,
+319 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:320:9
+    |
+318 |         annotation: Optional[Any] = None,
+319 |         alias: Optional[str] = None,
+320 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+321 |         # TODO: update when deprecating Pydantic v1, import these types
+322 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:342:9
+    |
+340 |         ] = None,
+341 |         discriminator: Union[str, None] = None,
+342 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+343 |         multiple_of: Union[float, None] = _Unset,
+344 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:343:9
+    |
+341 |         discriminator: Union[str, None] = None,
+342 |         strict: Union[bool, None] = _Unset,
+343 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+344 |         allow_inf_nan: Union[bool, None] = _Unset,
+345 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:344:9
+    |
+342 |         strict: Union[bool, None] = _Unset,
+343 |         multiple_of: Union[float, None] = _Unset,
+344 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+345 |         max_digits: Union[int, None] = _Unset,
+346 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:345:9
+    |
+343 |         multiple_of: Union[float, None] = _Unset,
+344 |         allow_inf_nan: Union[bool, None] = _Unset,
+345 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+346 |         decimal_places: Union[int, None] = _Unset,
+347 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:346:9
+    |
+344 |         allow_inf_nan: Union[bool, None] = _Unset,
+345 |         max_digits: Union[int, None] = _Unset,
+346 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+347 |         examples: Optional[List[Any]] = None,
+348 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:403:9
+    |
+401 |         default: Any = Undefined,
+402 |         *,
+403 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+404 |         annotation: Optional[Any] = None,
+405 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:406:9
+    |
+404 |         annotation: Optional[Any] = None,
+405 |         alias: Optional[str] = None,
+406 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+407 |         # TODO: update when deprecating Pydantic v1, import these types
+408 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:427:9
+    |
+425 |         ] = None,
+426 |         discriminator: Union[str, None] = None,
+427 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+428 |         multiple_of: Union[float, None] = _Unset,
+429 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:428:9
+    |
+426 |         discriminator: Union[str, None] = None,
+427 |         strict: Union[bool, None] = _Unset,
+428 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+429 |         allow_inf_nan: Union[bool, None] = _Unset,
+430 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:429:9
+    |
+427 |         strict: Union[bool, None] = _Unset,
+428 |         multiple_of: Union[float, None] = _Unset,
+429 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+430 |         max_digits: Union[int, None] = _Unset,
+431 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:430:9
+    |
+428 |         multiple_of: Union[float, None] = _Unset,
+429 |         allow_inf_nan: Union[bool, None] = _Unset,
+430 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+431 |         decimal_places: Union[int, None] = _Unset,
+432 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:431:9
+    |
+429 |         allow_inf_nan: Union[bool, None] = _Unset,
+430 |         max_digits: Union[int, None] = _Unset,
+431 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+432 |         examples: Optional[List[Any]] = None,
+433 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:485:9
+    |
+483 |         default: Any = Undefined,
+484 |         *,
+485 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+486 |         annotation: Optional[Any] = None,
+487 |         embed: Union[bool, None] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:490:9
+    |
+488 |         media_type: str = "application/json",
+489 |         alias: Optional[str] = None,
+490 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+491 |         # TODO: update when deprecating Pydantic v1, import these types
+492 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:511:9
+    |
+509 |         ] = None,
+510 |         discriminator: Union[str, None] = None,
+511 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+512 |         multiple_of: Union[float, None] = _Unset,
+513 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:512:9
+    |
+510 |         discriminator: Union[str, None] = None,
+511 |         strict: Union[bool, None] = _Unset,
+512 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+513 |         allow_inf_nan: Union[bool, None] = _Unset,
+514 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:513:9
+    |
+511 |         strict: Union[bool, None] = _Unset,
+512 |         multiple_of: Union[float, None] = _Unset,
+513 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+514 |         max_digits: Union[int, None] = _Unset,
+515 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:514:9
+    |
+512 |         multiple_of: Union[float, None] = _Unset,
+513 |         allow_inf_nan: Union[bool, None] = _Unset,
+514 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+515 |         decimal_places: Union[int, None] = _Unset,
+516 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:515:9
+    |
+513 |         allow_inf_nan: Union[bool, None] = _Unset,
+514 |         max_digits: Union[int, None] = _Unset,
+515 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+516 |         examples: Optional[List[Any]] = None,
+517 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:602:9
+    |
+600 |         default: Any = Undefined,
+601 |         *,
+602 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+603 |         annotation: Optional[Any] = None,
+604 |         media_type: str = "application/x-www-form-urlencoded",
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:606:9
+    |
+604 |         media_type: str = "application/x-www-form-urlencoded",
+605 |         alias: Optional[str] = None,
+606 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+607 |         # TODO: update when deprecating Pydantic v1, import these types
+608 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:627:9
+    |
+625 |         ] = None,
+626 |         discriminator: Union[str, None] = None,
+627 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+628 |         multiple_of: Union[float, None] = _Unset,
+629 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:628:9
+    |
+626 |         discriminator: Union[str, None] = None,
+627 |         strict: Union[bool, None] = _Unset,
+628 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+629 |         allow_inf_nan: Union[bool, None] = _Unset,
+630 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:629:9
+    |
+627 |         strict: Union[bool, None] = _Unset,
+628 |         multiple_of: Union[float, None] = _Unset,
+629 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+630 |         max_digits: Union[int, None] = _Unset,
+631 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:630:9
+    |
+628 |         multiple_of: Union[float, None] = _Unset,
+629 |         allow_inf_nan: Union[bool, None] = _Unset,
+630 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+631 |         decimal_places: Union[int, None] = _Unset,
+632 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:631:9
+    |
+629 |         allow_inf_nan: Union[bool, None] = _Unset,
+630 |         max_digits: Union[int, None] = _Unset,
+631 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+632 |         examples: Optional[List[Any]] = None,
+633 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/params.py:686:9
+    |
+684 |         default: Any = Undefined,
+685 |         *,
+686 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+687 |         annotation: Optional[Any] = None,
+688 |         media_type: str = "multipart/form-data",
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:690:9
+    |
+688 |         media_type: str = "multipart/form-data",
+689 |         alias: Optional[str] = None,
+690 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+691 |         # TODO: update when deprecating Pydantic v1, import these types
+692 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:711:9
+    |
+709 |         ] = None,
+710 |         discriminator: Union[str, None] = None,
+711 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+712 |         multiple_of: Union[float, None] = _Unset,
+713 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/params.py:712:9
+    |
+710 |         discriminator: Union[str, None] = None,
+711 |         strict: Union[bool, None] = _Unset,
+712 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+713 |         allow_inf_nan: Union[bool, None] = _Unset,
+714 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/params.py:713:9
+    |
+711 |         strict: Union[bool, None] = _Unset,
+712 |         multiple_of: Union[float, None] = _Unset,
+713 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+714 |         max_digits: Union[int, None] = _Unset,
+715 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:714:9
+    |
+712 |         multiple_of: Union[float, None] = _Unset,
+713 |         allow_inf_nan: Union[bool, None] = _Unset,
+714 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+715 |         decimal_places: Union[int, None] = _Unset,
+716 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `PydanticUndefinedType | Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/params.py:715:9
+    |
+713 |         allow_inf_nan: Union[bool, None] = _Unset,
+714 |         max_digits: Union[int, None] = _Unset,
+715 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+716 |         examples: Optional[List[Any]] = None,
+717 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-assignment]: Object of type `(((Request, /) -> Awaitable[Response] | Response) & (() -> Awaitable[object])) | partial[Unknown]` is not assignable to `(Request, /) -> Awaitable[Response]`
+  --> fastapi/fastapi/routing.py:92:8
+   |
+90 |       and returns an ASGI application.
+91 |       """
+92 |       f: Callable[[Request], Awaitable[Response]] = (
+   |  ________----------------------------------------___^
+   | |        |
+   | |        Declared type
+93 | |         func if is_async_callable(func) else functools.partial(run_in_threadpool, func)  # type:ignore
+94 | |     )
+   | |_____^ Incompatible value of type `(((Request, /) -> Awaitable[Response] | Response) & (() -> Awaitable[object])) | partial[Unknown]`
+95 |
+96 |       async def app(scope: Scope, receive: Receive, send: Send) -> None:
+   |
+info: rule `invalid-assignment` is enabled by default
+
+error[invalid-argument-type]: Argument to function `solve_dependencies` is incorrect
+   --> fastapi/fastapi/routing.py:423:13
+    |
+421 |             request=request,
+422 |             dependant=dependant,
+423 |             body=body,
+    |             ^^^^^^^^^ Expected `dict[str, Any] | FormData | None`, found `None | FormData | PydanticUndefinedType | ... omitted 3 union elements`
+424 |             dependency_overrides_provider=dependency_overrides_provider,
+425 |             async_exit_stack=async_exit_stack,
+    |
+info: Union element `PydanticUndefinedType`, and 2 more union elements, are not assignable to `dict[str, Any] | FormData | None`
+info: Function defined here
+   --> fastapi/fastapi/dependencies/utils.py:594:11
+    |
+594 | async def solve_dependencies(
+    |           ^^^^^^^^^^^^^^^^^^
+595 |     *,
+596 |     request: Union[Request, WebSocket],
+597 |     dependant: Dependant,
+598 |     body: Optional[Union[Dict[str, Any], FormData]] = None,
+    |     ------------------------------------------------------ Parameter declared here
+599 |     background_tasks: Optional[StarletteBackgroundTasks] = None,
+600 |     response: Optional[Response] = None,
+    |
+info: rule `invalid-argument-type` is enabled by default
+
+error[invalid-argument-type]: Argument is incorrect
+  --> fastapi/fastapi/security/api_key.py:24:13
+   |
+23 |         self.model: APIKey = APIKey(
+24 |             **{"in": location},
+   |             ^^^^^^^^^^^^^^^^^^ Expected `SecuritySchemeType`, found `Unknown | APIKeyIn`
+25 |             name=name,
+26 |             description=description,
+   |
+info: Element `APIKeyIn` of this union is not assignable to `SecuritySchemeType`
+info: rule `invalid-argument-type` is enabled by default
+
+error[unresolved-attribute]: Object of type `SecurityBase` has no attribute `name`
+   --> fastapi/fastapi/security/api_key.py:142:44
+    |
+141 |     async def __call__(self, request: Request) -> Optional[str]:
+142 |         api_key = request.query_params.get(self.model.name)
+    |                                            ^^^^^^^^^^^^^^^
+143 |         return self.check_api_key(api_key)
+    |
+info: rule `unresolved-attribute` is enabled by default
+
+error[unresolved-attribute]: Object of type `SecurityBase` has no attribute `name`
+   --> fastapi/fastapi/security/api_key.py:230:39
+    |
+229 |     async def __call__(self, request: Request) -> Optional[str]:
+230 |         api_key = request.headers.get(self.model.name)
+    |                                       ^^^^^^^^^^^^^^^
+231 |         return self.check_api_key(api_key)
+    |
+info: rule `unresolved-attribute` is enabled by default
+
+error[unresolved-attribute]: Object of type `SecurityBase` has no attribute `name`
+   --> fastapi/fastapi/security/api_key.py:318:39
+    |
+317 |     async def __call__(self, request: Request) -> Optional[str]:
+318 |         api_key = request.cookies.get(self.model.name)
+    |                                       ^^^^^^^^^^^^^^^
+319 |         return self.check_api_key(api_key)
+    |
+info: rule `unresolved-attribute` is enabled by default
+
+error[unresolved-attribute]: Object of type `SecurityBase` has no attribute `scheme`
+  --> fastapi/fastapi/security/http.py:86:40
+   |
+85 |     def make_authenticate_headers(self) -> Dict[str, str]:
+86 |         return {"WWW-Authenticate": f"{self.model.scheme.title()}"}
+   |                                        ^^^^^^^^^^^^^^^^^
+87 |
+88 |     def make_not_authenticated_error(self) -> HTTPException:
+   |
+info: rule `unresolved-attribute` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:21:9
+   |
+19 |         default: Any = Undefined,
+20 |         *,
+21 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+22 |         annotation: Optional[Any] = None,
+23 |         alias: Optional[str] = None,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:24:9
+   |
+22 |         annotation: Optional[Any] = None,
+23 |         alias: Optional[str] = None,
+24 |         alias_priority: Union[int, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+25 |         # TODO: update when deprecating Pydantic v1, import these types
+26 |         # validation_alias: str | AliasPath | AliasChoices | None
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:45:9
+   |
+43 |         ] = None,
+44 |         discriminator: Union[str, None] = None,
+45 |         strict: Union[bool, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+46 |         multiple_of: Union[float, None] = _Unset,
+47 |         allow_inf_nan: Union[bool, None] = _Unset,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:46:9
+   |
+44 |         discriminator: Union[str, None] = None,
+45 |         strict: Union[bool, None] = _Unset,
+46 |         multiple_of: Union[float, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+47 |         allow_inf_nan: Union[bool, None] = _Unset,
+48 |         max_digits: Union[int, None] = _Unset,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:47:9
+   |
+45 |         strict: Union[bool, None] = _Unset,
+46 |         multiple_of: Union[float, None] = _Unset,
+47 |         allow_inf_nan: Union[bool, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+48 |         max_digits: Union[int, None] = _Unset,
+49 |         decimal_places: Union[int, None] = _Unset,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:48:9
+   |
+46 |         multiple_of: Union[float, None] = _Unset,
+47 |         allow_inf_nan: Union[bool, None] = _Unset,
+48 |         max_digits: Union[int, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+49 |         decimal_places: Union[int, None] = _Unset,
+50 |         examples: Optional[List[Any]] = None,
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+  --> fastapi/fastapi/temp_pydantic_v1_params.py:49:9
+   |
+47 |         allow_inf_nan: Union[bool, None] = _Unset,
+48 |         max_digits: Union[int, None] = _Unset,
+49 |         decimal_places: Union[int, None] = _Unset,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+50 |         examples: Optional[List[Any]] = None,
+51 |         example: Annotated[
+   |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:122:9
+    |
+120 |         default: Any = ...,
+121 |         *,
+122 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+123 |         annotation: Optional[Any] = None,
+124 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:125:9
+    |
+123 |         annotation: Optional[Any] = None,
+124 |         alias: Optional[str] = None,
+125 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+126 |         # TODO: update when deprecating Pydantic v1, import these types
+127 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:146:9
+    |
+144 |         ] = None,
+145 |         discriminator: Union[str, None] = None,
+146 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+147 |         multiple_of: Union[float, None] = _Unset,
+148 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:147:9
+    |
+145 |         discriminator: Union[str, None] = None,
+146 |         strict: Union[bool, None] = _Unset,
+147 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+148 |         allow_inf_nan: Union[bool, None] = _Unset,
+149 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:148:9
+    |
+146 |         strict: Union[bool, None] = _Unset,
+147 |         multiple_of: Union[float, None] = _Unset,
+148 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+149 |         max_digits: Union[int, None] = _Unset,
+150 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:149:9
+    |
+147 |         multiple_of: Union[float, None] = _Unset,
+148 |         allow_inf_nan: Union[bool, None] = _Unset,
+149 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+150 |         decimal_places: Union[int, None] = _Unset,
+151 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:150:9
+    |
+148 |         allow_inf_nan: Union[bool, None] = _Unset,
+149 |         max_digits: Union[int, None] = _Unset,
+150 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+151 |         examples: Optional[List[Any]] = None,
+152 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:208:9
+    |
+206 |         default: Any = Undefined,
+207 |         *,
+208 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+209 |         annotation: Optional[Any] = None,
+210 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:211:9
+    |
+209 |         annotation: Optional[Any] = None,
+210 |         alias: Optional[str] = None,
+211 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+212 |         # TODO: update when deprecating Pydantic v1, import these types
+213 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:232:9
+    |
+230 |         ] = None,
+231 |         discriminator: Union[str, None] = None,
+232 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+233 |         multiple_of: Union[float, None] = _Unset,
+234 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:233:9
+    |
+231 |         discriminator: Union[str, None] = None,
+232 |         strict: Union[bool, None] = _Unset,
+233 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+234 |         allow_inf_nan: Union[bool, None] = _Unset,
+235 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:234:9
+    |
+232 |         strict: Union[bool, None] = _Unset,
+233 |         multiple_of: Union[float, None] = _Unset,
+234 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+235 |         max_digits: Union[int, None] = _Unset,
+236 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:235:9
+    |
+233 |         multiple_of: Union[float, None] = _Unset,
+234 |         allow_inf_nan: Union[bool, None] = _Unset,
+235 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+236 |         decimal_places: Union[int, None] = _Unset,
+237 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:236:9
+    |
+234 |         allow_inf_nan: Union[bool, None] = _Unset,
+235 |         max_digits: Union[int, None] = _Unset,
+236 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+237 |         examples: Optional[List[Any]] = None,
+238 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:292:9
+    |
+290 |         default: Any = Undefined,
+291 |         *,
+292 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+293 |         annotation: Optional[Any] = None,
+294 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:295:9
+    |
+293 |         annotation: Optional[Any] = None,
+294 |         alias: Optional[str] = None,
+295 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+296 |         # TODO: update when deprecating Pydantic v1, import these types
+297 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:317:9
+    |
+315 |         ] = None,
+316 |         discriminator: Union[str, None] = None,
+317 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+318 |         multiple_of: Union[float, None] = _Unset,
+319 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:318:9
+    |
+316 |         discriminator: Union[str, None] = None,
+317 |         strict: Union[bool, None] = _Unset,
+318 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+319 |         allow_inf_nan: Union[bool, None] = _Unset,
+320 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:319:9
+    |
+317 |         strict: Union[bool, None] = _Unset,
+318 |         multiple_of: Union[float, None] = _Unset,
+319 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+320 |         max_digits: Union[int, None] = _Unset,
+321 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:320:9
+    |
+318 |         multiple_of: Union[float, None] = _Unset,
+319 |         allow_inf_nan: Union[bool, None] = _Unset,
+320 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+321 |         decimal_places: Union[int, None] = _Unset,
+322 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:321:9
+    |
+319 |         allow_inf_nan: Union[bool, None] = _Unset,
+320 |         max_digits: Union[int, None] = _Unset,
+321 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+322 |         examples: Optional[List[Any]] = None,
+323 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:378:9
+    |
+376 |         default: Any = Undefined,
+377 |         *,
+378 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+379 |         annotation: Optional[Any] = None,
+380 |         alias: Optional[str] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:381:9
+    |
+379 |         annotation: Optional[Any] = None,
+380 |         alias: Optional[str] = None,
+381 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+382 |         # TODO: update when deprecating Pydantic v1, import these types
+383 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:402:9
+    |
+400 |         ] = None,
+401 |         discriminator: Union[str, None] = None,
+402 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+403 |         multiple_of: Union[float, None] = _Unset,
+404 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:403:9
+    |
+401 |         discriminator: Union[str, None] = None,
+402 |         strict: Union[bool, None] = _Unset,
+403 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+404 |         allow_inf_nan: Union[bool, None] = _Unset,
+405 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:404:9
+    |
+402 |         strict: Union[bool, None] = _Unset,
+403 |         multiple_of: Union[float, None] = _Unset,
+404 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+405 |         max_digits: Union[int, None] = _Unset,
+406 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:405:9
+    |
+403 |         multiple_of: Union[float, None] = _Unset,
+404 |         allow_inf_nan: Union[bool, None] = _Unset,
+405 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+406 |         decimal_places: Union[int, None] = _Unset,
+407 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:406:9
+    |
+404 |         allow_inf_nan: Union[bool, None] = _Unset,
+405 |         max_digits: Union[int, None] = _Unset,
+406 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+407 |         examples: Optional[List[Any]] = None,
+408 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:460:9
+    |
+458 |         default: Any = Undefined,
+459 |         *,
+460 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+461 |         annotation: Optional[Any] = None,
+462 |         embed: Union[bool, None] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:465:9
+    |
+463 |         media_type: str = "application/json",
+464 |         alias: Optional[str] = None,
+465 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+466 |         # TODO: update when deprecating Pydantic v1, import these types
+467 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:486:9
+    |
+484 |         ] = None,
+485 |         discriminator: Union[str, None] = None,
+486 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+487 |         multiple_of: Union[float, None] = _Unset,
+488 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:487:9
+    |
+485 |         discriminator: Union[str, None] = None,
+486 |         strict: Union[bool, None] = _Unset,
+487 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+488 |         allow_inf_nan: Union[bool, None] = _Unset,
+489 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:488:9
+    |
+486 |         strict: Union[bool, None] = _Unset,
+487 |         multiple_of: Union[float, None] = _Unset,
+488 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+489 |         max_digits: Union[int, None] = _Unset,
+490 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:489:9
+    |
+487 |         multiple_of: Union[float, None] = _Unset,
+488 |         allow_inf_nan: Union[bool, None] = _Unset,
+489 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+490 |         decimal_places: Union[int, None] = _Unset,
+491 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:490:9
+    |
+488 |         allow_inf_nan: Union[bool, None] = _Unset,
+489 |         max_digits: Union[int, None] = _Unset,
+490 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+491 |         examples: Optional[List[Any]] = None,
+492 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:564:9
+    |
+562 |         default: Any = Undefined,
+563 |         *,
+564 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+565 |         annotation: Optional[Any] = None,
+566 |         media_type: str = "application/x-www-form-urlencoded",
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:568:9
+    |
+566 |         media_type: str = "application/x-www-form-urlencoded",
+567 |         alias: Optional[str] = None,
+568 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+569 |         # TODO: update when deprecating Pydantic v1, import these types
+570 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:589:9
+    |
+587 |         ] = None,
+588 |         discriminator: Union[str, None] = None,
+589 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+590 |         multiple_of: Union[float, None] = _Unset,
+591 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:590:9
+    |
+588 |         discriminator: Union[str, None] = None,
+589 |         strict: Union[bool, None] = _Unset,
+590 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+591 |         allow_inf_nan: Union[bool, None] = _Unset,
+592 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:591:9
+    |
+589 |         strict: Union[bool, None] = _Unset,
+590 |         multiple_of: Union[float, None] = _Unset,
+591 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+592 |         max_digits: Union[int, None] = _Unset,
+593 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:592:9
+    |
+590 |         multiple_of: Union[float, None] = _Unset,
+591 |         allow_inf_nan: Union[bool, None] = _Unset,
+592 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+593 |         decimal_places: Union[int, None] = _Unset,
+594 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:593:9
+    |
+591 |         allow_inf_nan: Union[bool, None] = _Unset,
+592 |         max_digits: Union[int, None] = _Unset,
+593 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+594 |         examples: Optional[List[Any]] = None,
+595 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `(() -> Any) | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:648:9
+    |
+646 |         default: Any = Undefined,
+647 |         *,
+648 |         default_factory: Union[Callable[[], Any], None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+649 |         annotation: Optional[Any] = None,
+650 |         media_type: str = "multipart/form-data",
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:652:9
+    |
+650 |         media_type: str = "multipart/form-data",
+651 |         alias: Optional[str] = None,
+652 |         alias_priority: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+653 |         # TODO: update when deprecating Pydantic v1, import these types
+654 |         # validation_alias: str | AliasPath | AliasChoices | None
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:673:9
+    |
+671 |         ] = None,
+672 |         discriminator: Union[str, None] = None,
+673 |         strict: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+674 |         multiple_of: Union[float, None] = _Unset,
+675 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | float | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:674:9
+    |
+672 |         discriminator: Union[str, None] = None,
+673 |         strict: Union[bool, None] = _Unset,
+674 |         multiple_of: Union[float, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+675 |         allow_inf_nan: Union[bool, None] = _Unset,
+676 |         max_digits: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `bool | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:675:9
+    |
+673 |         strict: Union[bool, None] = _Unset,
+674 |         multiple_of: Union[float, None] = _Unset,
+675 |         allow_inf_nan: Union[bool, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+676 |         max_digits: Union[int, None] = _Unset,
+677 |         decimal_places: Union[int, None] = _Unset,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:676:9
+    |
+674 |         multiple_of: Union[float, None] = _Unset,
+675 |         allow_inf_nan: Union[bool, None] = _Unset,
+676 |         max_digits: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+677 |         decimal_places: Union[int, None] = _Unset,
+678 |         examples: Optional[List[Any]] = None,
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+error[invalid-parameter-default]: Default value of type `Unknown | UndefinedType` is not assignable to annotated parameter type `int | None`
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:677:9
+    |
+675 |         allow_inf_nan: Union[bool, None] = _Unset,
+676 |         max_digits: Union[int, None] = _Unset,
+677 |         decimal_places: Union[int, None] = _Unset,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+678 |         examples: Optional[List[Any]] = None,
+679 |         example: Annotated[
+    |
+info: rule `invalid-parameter-default` is enabled by default
+
+Found 204 diagnostics
+

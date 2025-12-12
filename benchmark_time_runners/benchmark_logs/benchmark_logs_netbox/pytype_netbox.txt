@@ -1,0 +1,1146 @@
+Execution Time: 434.7858s
+Total Errors Found: 50
+========================================
+ERROR BREAKDOWN:
+  - name-error: 23
+  - attribute-error: 13
+  - module-attr: 7
+  - import-error: 5
+  - wrong-arg-count: 1
+  - unsupported-operands: 1
+========================================
+
+--- Pytype Output ---
+ninja: Entering directory `.pytype'
+[1/1159] check ipam.validators
+[2/1159] check utilities.constants
+[3/1159] check json
+[4/1159] check ipam.lookups
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/ipam/lookups.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/ipam.lookups.imports --module-name ipam.lookups --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/ipam/lookups.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/ipam/lookups.py
+/Users/angie/Desktop/project/netbox/netbox/ipam/lookups.py:7:22: error: in process_lhs: No attribute 'lhs' on NetFieldDecoratorMixin [attribute-error]
+
+        lhs = lhs or self.lhs
+                     ~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#attribute-error
+[5/1159] check netbox.registry
+[6/1159] check extras.data.iso_3166
+[7/1159] check netbox.plugins.templates
+[8/1159] check utilities.string
+[9/1159] check extras.data.iata
+[10/1159] check netbox.navigation.__init__
+[11/1159] check ipam.formfields
+[12/1159] check core.events
+[13/1159] check utilities.object_types
+[14/1159] check netbox.api.exceptions
+[15/1159] check utilities.choices
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/choices.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.choices.imports --module-name utilities.choices --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/choices.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/choices.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/choices.py:70:54: error: in values: No attribute '_choices' on type[ChoiceSet] [attribute-error]
+
+        return [c[0] for c in unpack_grouped_choices(cls._choices)]
+                                                     ~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#attribute-error
+[16/1159] check extras.validators
+[17/1159] check utilities.datetime
+[18/1159] check extras.forms.misc
+[19/1159] check wireless.constants
+[20/1159] check netbox.api.fields
+[21/1159] check netbox.__init__
+[22/1159] check extras.storage
+[23/1159] check utilities.proxy
+[24/1159] check utilities.forms.rendering
+[25/1159] check extras.fields
+[26/1159] check netbox.search.utils
+[27/1159] check utilities.markdown
+[28/1159] check core.dataclasses
+[29/1159] check utilities.prefetch
+[30/1159] check utilities.filters
+[31/1159] check utilities.exceptions
+[32/1159] check dcim.exceptions
+[33/1159] check utilities.html
+[34/1159] check netbox.events
+[35/1159] check core.exceptions
+[36/1159] check netbox.plugins.utils
+[37/1159] check extras.conditions
+[38/1159] check netbox.config.parameters
+[39/1159] check utilities.relations
+[40/1159] check utilities.forms.widgets.misc
+[41/1159] check utilities.forms.widgets.datetime
+[42/1159] check utilities.forms.widgets.apiselect
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/forms/widgets/apiselect.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.forms.widgets.apiselect.imports --module-name utilities.forms.widgets.apiselect --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/forms/widgets/apiselect.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/forms/widgets/apiselect.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/forms/widgets/apiselect.py:113:19: error: in _serialize_params: No attribute 'loads' on module 'json' [module-attr]
+
+        current = json.loads(self.attrs.get(key, '[]'))
+                  ~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/utilities/forms/widgets/apiselect.py:119:27: error: in _serialize_params: No attribute 'dumps' on module 'json' [module-attr]
+
+        self.attrs[key] = json.dumps([*current, *params], separators=(',', ':'))
+                          ~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#module-attr
+[43/1159] check netbox.context
+[44/1159] check netbox.utils
+[45/1159] check netbox.signals
+[46/1159] check users.constants
+[47/1159] check netbox.constants
+[48/1159] check utilities.request
+[49/1159] check utilities.tracking
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/tracking.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.tracking.imports --module-name utilities.tracking --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/tracking.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/tracking.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/tracking.py:51:24: error: in tracker: No attribute '_state' on TrackingModelMixin [attribute-error]
+
+        if not hasattr(self._state, "_tracker"):
+                       ~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/utilities/tracking.py:52:13: error: in tracker: No attribute '_state' on TrackingModelMixin [attribute-error]
+
+            self._state._tracker = Tracker()
+            ~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/utilities/tracking.py:53:16: error: in tracker: No attribute '_state' on TrackingModelMixin [attribute-error]
+
+        return self._state._tracker
+               ~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/utilities/tracking.py:56:9: error: in save: No attribute 'save' on super [attribute-error]
+
+        super().save(*args, **kwargs)
+        ~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#attribute-error
+[50/1159] check utilities.query_functions
+[51/1159] check utilities.json
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/json.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.json.imports --module-name utilities.json --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/json.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/json.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/json.py:38:21: error: in <module>: No attribute 'JSONDecoder' on module 'json' [module-attr]
+
+class JobLogDecoder(json.JSONDecoder):
+                    ~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#module-attr
+[52/1159] check utilities.forms.fields.content_types
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/forms/fields/content_types.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.forms.fields.content_types.imports --module-name utilities.forms.fields.content_types --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/forms/fields/content_types.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/forms/fields/content_types.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/forms/fields/content_types.py:16:9: error: in __init__: Function ContentTypeChoiceMixin.__init__ expects 1 arg(s), got 2 [wrong-arg-count]
+         Expected: (self)
+  Actually passed: (self, _)
+
+        super().__init__(queryset, *args, **kwargs)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/utilities/forms/fields/content_types.py:22:20: error: in label_from_instance: No attribute 'label_from_instance' on super [attribute-error]
+
+            return super().label_from_instance(obj)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html
+[53/1159] check utilities.forms.constants
+[54/1159] check netbox.models.deletion
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/netbox/models/deletion.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/netbox.models.deletion.imports --module-name netbox.models.deletion --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/netbox/models/deletion.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/netbox/models/deletion.py
+/Users/angie/Desktop/project/netbox/netbox/netbox/models/deletion.py:73:16: error: in delete: No attribute '_get_pk_val' on DeleteMixin [attribute-error]
+
+        assert self._get_pk_val() is not None, "%s object can't be deleted because its %s attribute is set to None." % (
+               ~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/netbox/models/deletion.py:74:13: error: in delete: No attribute '_meta' on DeleteMixin [attribute-error]
+
+            self._meta.object_name,
+            ~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/netbox/models/deletion.py:75:13: error: in delete: No attribute '_meta' on DeleteMixin [attribute-error]
+
+            self._meta.pk.attname,
+            ~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#attribute-error
+[55/1159] check utilities.ordering
+[56/1159] check tenancy.graphql.mixins
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/tenancy/graphql/mixins.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/tenancy.graphql.mixins.imports --module-name tenancy.graphql.mixins --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/tenancy/graphql/mixins.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/tenancy/graphql/mixins.py
+/Users/angie/Desktop/project/netbox/netbox/tenancy/graphql/mixins.py:12:18: error: in ContactAssignmentsMixin: Name 'ContactAssignmentType' is not defined [name-error]
+
+    assignments: List[Annotated["ContactAssignmentType", strawberry.lazy('tenancy.graphql.types')]]  # noqa: F821
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#name-error
+[57/1159] check netbox.graphql.filter_lookups
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/netbox/graphql/filter_lookups.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/netbox.graphql.filter_lookups.imports --module-name netbox.graphql.filter_lookups --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/netbox/graphql/filter_lookups.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/netbox/graphql/filter_lookups.py
+/Users/angie/Desktop/project/netbox/netbox/netbox/graphql/filter_lookups.py:51:22: error: in get_filter: No attribute '__strawberry_definition__' on JSONLookup [attribute-error]
+
+        for field in self.__strawberry_definition__.fields:
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/netbox/graphql/filter_lookups.py:65:22: error: in get_filter: No attribute '__strawberry_definition__' on IntegerLookup [attribute-error]
+
+        for field in self.__strawberry_definition__.fields:
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/netbox/graphql/filter_lookups.py:88:22: error: in get_filter: No attribute '__strawberry_definition__' on FloatLookup [attribute-error]
+
+        for field in self.__strawberry_definition__.fields:
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#attribute-error
+[58/1159] check netbox.graphql.scalars
+[59/1159] check utilities.data
+[60/1159] check ipam.graphql.mixins
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/ipam/graphql/mixins.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/ipam.graphql.mixins.imports --module-name ipam.graphql.mixins --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/ipam/graphql/mixins.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/ipam/graphql/mixins.py
+/Users/angie/Desktop/project/netbox/netbox/ipam/graphql/mixins.py:13:19: error: in IPAddressesMixin: Name 'IPAddressType' is not defined [name-error]
+
+    ip_addresses: List[Annotated["IPAddressType", strawberry.lazy('ipam.graphql.types')]]  # noqa: F821
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/ipam/graphql/mixins.py:18:18: error: in VLANGroupsMixin: Name 'VLANGroupType' is not defined [name-error]
+
+    vlan_groups: List[Annotated["VLANGroupType", strawberry.lazy('ipam.graphql.types')]]  # noqa: F821
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#name-error
+[61/1159] check dcim.graphql.mixins
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/dcim/graphql/mixins.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/dcim.graphql.mixins.imports --module-name dcim.graphql.mixins --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/dcim/graphql/mixins.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:13:12: error: in CabledObjectMixin: unsupported operand type(s) for |: ''CableType': str' and 'None: None' [unsupported-operands]
+  No attribute '__or__' on ''CableType': str' or '__ror__' on 'None: None'
+
+    cable: Annotated["CableType", strawberry.lazy('dcim.graphql.types')] | None  # noqa: F821
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'CircuitTerminationType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'ConsolePortType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'ConsoleServerPortType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'FrontPortType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'InterfaceType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'PowerFeedType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'PowerOutletType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'PowerPortType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:15:17: error: in CabledObjectMixin: Name 'RearPortType' is not defined [name-error]
+
+    link_peers: List[Annotated[Union[
+                ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("LinkPeerType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'CircuitTerminationType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'ConsolePortType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'ConsoleServerPortType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'FrontPortType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'InterfaceType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'PowerFeedType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'PowerOutletType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'PowerPortType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'RearPortType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'VirtualCircuitTerminationType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/dcim/graphql/mixins.py:31:26: error: in PathEndpointMixin: Name 'ProviderNetworkType' is not defined [name-error]
+
+    connected_endpoints: List[Annotated[Union[
+                         ~~~~~~~~~~~~~~~~~~~~~
+        Annotated["CircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["VirtualCircuitTerminationType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsolePortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ConsoleServerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["FrontPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["InterfaceType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerFeedType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerOutletType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["PowerPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["ProviderNetworkType", strawberry.lazy('circuits.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Annotated["RearPortType", strawberry.lazy('dcim.graphql.types')],  # noqa: F821
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ], strawberry.union("ConnectedEndpointType")]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html
+[62/1159] check netbox.tables.template_code
+[63/1159] check utilities.forms.mixins
+[64/1159] check core.tables.template_code
+[65/1159] check core.tables.columns
+[66/1159] check tenancy.tables.template_code
+[67/1159] check netbox.monkey
+[68/1159] check netbox.views.generic.utils
+[69/1159] check dcim.tables.template_code
+[70/1159] check core.constants
+[71/1159] check utilities.export
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/export.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.export.imports --module-name utilities.export --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/export.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/export.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/export.py:2:1: error: in <module>: Can't find module 'django_tables2.export'. [import-error]
+
+from django_tables2.export import TableExport as TableExport_
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#import-error
+[72/1159] check ipam.api.field_serializers
+[73/1159] check utilities.htmx
+[74/1159] check users.preferences
+[75/1159] check utilities.release
+[76/1159] check virtualization.tables.template_code
+[77/1159] check utilities.error_handlers
+[78/1159] check ipam.tables.template_code
+[79/1159] check vpn.constants
+[80/1159] check circuits.tables.columns
+[81/1159] check circuits.constants
+[82/1159] check netbox.api.renderers
+[83/1159] check dcim.forms.formsets
+[84/1159] check dcim.api.exceptions
+[85/1159] check core.api.serializers_.tasks
+[86/1159] check utilities.apps
+[87/1159] check core.utils
+[88/1159] check netbox.plugins.views
+[89/1159] check netbox.api.routers
+[90/1159] check utilities.urls
+[91/1159] check netbox.api.metadata
+[92/1159] check netbox.metrics
+[93/1159] check netbox.views.errors
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/netbox/views/errors.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/netbox.views.errors.imports --module-name netbox.views.errors --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/netbox/views/errors.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/netbox/views/errors.py
+/Users/angie/Desktop/project/netbox/netbox/netbox/views/errors.py:37:9: error: in handler_404: Can't find module 'sentry_sdk'. [import-error]
+
+        from sentry_sdk import capture_message
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#import-error
+[94/1159] check netbox.data_backends
+[95/1159] check netbox.views.htmx
+[96/1159] check utilities.socks
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/utilities/socks.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/utilities.socks.imports --module-name utilities.socks --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/utilities/socks.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/utilities/socks.py
+/Users/angie/Desktop/project/netbox/netbox/utilities/socks.py:27:13: error: in _new_conn: Can't find module 'python_socks.sync'. [import-error]
+
+            from python_socks.sync import Proxy
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#import-error
+[97/1159] check netbox.tests.dummy_plugin.template_content
+[98/1159] check extras.lookups
+[99/1159] check netbox.plugins.urls
+[100/1159] check netbox.denormalized
+[101/1159] check core.checks
+[102/1159] check circuits.migrations.__init__
+[103/1159] check core.migrations.0006_datasource_type_remove_choices
+[104/1159] check netbox.tests.dummy_plugin.data_backends
+[105/1159] check users.utils
+[106/1159] check core.__init__
+[107/1159] check wireless.graphql.__init__
+[108/1159] check netbox.navigation.menu
+[109/1159] check dcim.api.serializers_.__init__
+[110/1159] check netbox.tests.dummy_plugin.events
+[111/1159] check extras.migrations.0108_convert_reports_to_scripts
+[112/1159] check extras.migrations.0133_make_cf_minmax_decimal
+[113/1159] check dcim.migrations.0207_remove_redundant_indexes
+[114/1159] check gunicorn
+[115/1159] check vpn.migrations.__init__
+[116/1159] check dcim.migrations.0203_device_role_nested
+[117/1159] check core.migrations.0007_job_add_error_field
+[118/1159] check circuits.tests.__init__
+[119/1159] check extras.api.__init__
+[120/1159] check users.migrations.0007_objectpermission_update_object_types
+[121/1159] check extras.migrations.0120_eventrule_event_types
+[122/1159] check extras.templatetags.dashboard
+[123/1159] check dcim.migrations.0208_devicerole_uniqueness
+[124/1159] check urls
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/urls.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/urls.imports --module-name urls --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/urls.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/netbox/tests/dummy_plugin/api/urls.py
+/Users/angie/Desktop/project/netbox/netbox/netbox/tests/dummy_plugin/api/urls.py:2:1: error: in <module>: Can't find module 'views'. [import-error]
+
+from .views import DummyViewSet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#import-error
+[125/1159] check virtualization.tests.__init__
+[126/1159] check users.migrations.0009_update_group_perms
+[127/1159] check utilities.tests.test_ordering
+[128/1159] check extras.management.__init__
+[129/1159] check utilities.templatetags.__init__
+[130/1159] check users.migrations.0005_alter_user_table
+[131/1159] check dcim.migrations.0191_module_bay_rebuild
+[132/1159] check tenancy.migrations.0014_contactassignment_ordering
+[133/1159] check wireless.migrations.0009_wirelesslink_distance
+[134/1159] check netbox.tests.__init__
+[135/1159] check dcim.migrations.0002_squashed
+[136/1159] check wireless.migrations.0013_natural_ordering
+[137/1159] check vpn.graphql.__init__
+[138/1159] check extras.api.serializers_.__init__
+[139/1159] check virtualization.migrations.0037_protect_child_interfaces
+[140/1159] check dcim.migrations.0214_platform_rebuild
+[141/1159] check circuits.__init__
+[142/1159] check extras.migrations.0121_customfield_related_object_filter
+[143/1159] check generate_secret_key
+[144/1159] check wireless.__init__
+[145/1159] check virtualization.migrations.0042_vminterface_vlan_translation_policy
+[146/1159] check ipam.migrations.0075_vlan_qinq
+[147/1159] check extras.migrations.0127_configtemplate_as_attachment_and_more
+[148/1159] check extras.migrations.0106_bookmark_user_cascade_deletion
+[149/1159] check tenancy.migrations.__init__
+[150/1159] check vpn.migrations.0003_ipaddress_multiple_tunnel_terminations
+[151/1159] check ipam.migrations.0069_gfk_indexes
+[152/1159] check extras.migrations.0107_cachedvalue_extras_cachedvalue_object
+[153/1159] check extras.migrations.0113_customfield_rename_object_type
+[154/1159] check dcim.migrations.0185_gfk_indexes
+[155/1159] check extras.migrations.0104_stagedchange_remove_change_logging
+[156/1159] check core.migrations.0012_job_object_type_optional
+[157/1159] check core.migrations.0019_configrevision_active
+[158/1159] check dcim.migrations.0003_squashed_0130
+[159/1159] check vpn.migrations.0009_remove_redundant_indexes
+[160/1159] check ipam.migrations.0002_squashed_0046
+[161/1159] check utilities.tests.test_data
+[162/1159] check ipam.graphql.__init__
+[163/1159] check core.migrations.__init__
+[164/1159] check extras.migrations.0112_tag_update_object_types
+[165/1159] check core.migrations.0017_objectchange_message
+[166/1159] check extras.migrations.0126_exporttemplate_file_name
+[167/1159] check account.migrations.0001_initial
+[168/1159] check circuits.migrations.0045_circuit_distance
+[169/1159] check virtualization.migrations.0039_virtualmachine_serial_number
+[170/1159] check extras.migrations.0002_squashed_0059
+[171/1159] check dcim.migrations.0196_qinq_svlan
+[172/1159] check core.tests.test_openapi_schema
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/core/tests/test_openapi_schema.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/core.tests.test_openapi_schema.imports --module-name core.tests.test_openapi_schema --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/core/tests/test_openapi_schema.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/core/tests/test_openapi_schema.py
+/Users/angie/Desktop/project/netbox/netbox/core/tests/test_openapi_schema.py:17:23: error: in setUp: No attribute 'loads' on module 'json' [module-attr]
+
+        self.schema = json.loads(response.content)
+                      ~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#module-attr
+[173/1159] check extras.migrations.0116_custom_link_button_color
+[174/1159] check circuits.migrations.0048_circuitterminations_cached_relations
+[175/1159] check dcim.migrations.0201_add_power_outlet_status
+[176/1159] check virtualization.graphql.__init__
+[177/1159] check core.api.serializers_.__init__
+[178/1159] check extras.migrations.0110_remove_eventrule_action_parameters
+[179/1159] check dcim.migrations.0211_platform_manufacturer_uniqueness
+[180/1159] check extras.migrations.0118_customfield_uniqueness
+[181/1159] check ipam.migrations.0076_natural_ordering
+[182/1159] check dcim.migrations.0194_charfield_null_choices
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/dcim/migrations/0194_charfield_null_choices.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/dcim.migrations.0194_charfield_null_choices.imports --module-name dcim.migrations.0194_charfield_null_choices --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/dcim/migrations/0194_charfield_null_choices.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/dcim/migrations/0194_charfield_null_choices.py
+/Users/angie/Desktop/project/netbox/netbox/dcim/migrations/0194_charfield_null_choices.py:1:1: error: in <module>: Can't find module 'timezone_field'. [import-error]
+
+import timezone_field.fields
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#import-error
+[183/1159] check virtualization.__init__
+[184/1159] check vpn.migrations.0004_alter_ikepolicy_mode
+[185/1159] check reports.__init__
+[186/1159] check core.tests.__init__
+[187/1159] check vpn.tests.__init__
+[188/1159] check dcim.migrations.0186_location_facility
+[189/1159] check tenancy.migrations.0018_contact_groups
+[190/1159] check wireless.tests.__init__
+[191/1159] check extras.__init__
+[192/1159] check core.api.__init__
+[193/1159] check utilities.password_validation
+[194/1159] check users.api.__init__
+[195/1159] check extras.migrations.0102_move_configrevision
+[196/1159] check dcim.migrations.0195_interface_vlan_translation_policy
+[197/1159] check users.migrations.0008_flip_objectpermission_assignments
+[198/1159] check ipam.migrations.0083_vlangroup_populate_total_vlan_ids
+[199/1159] check circuits.migrations.0051_virtualcircuit_group_assignment
+[200/1159] check vpn.migrations.0008_add_l2vpn_status
+[201/1159] check dcim.migrations.0200_populate_mac_addresses
+[202/1159] check circuits.migrations.0002_squashed_0029
+[203/1159] check circuits.graphql.__init__
+[204/1159] check virtualization.migrations.0045_clusters_cached_relations
+[205/1159] check netbox.graphql.__init__
+[206/1159] check users.migrations.__init__
+[207/1159] check extras.migrations.0125_alter_tag_options_tag_weight
+[208/1159] check scripts.__init__
+[209/1159] check ipam.migrations.0078_iprange_mark_utilized
+[210/1159] check wireless.migrations.0010_charfield_null_choices
+[211/1159] check core.management.commands.nbshell
+[212/1159] check ipam.migrations.0072_prefix_cached_relations
+[213/1159] check dcim.api.__init__
+[214/1159] check users.migrations.0011_concrete_objecttype
+[215/1159] check tenancy.graphql.__init__
+[216/1159] check circuits.api.serializers_.__init__
+[217/1159] check extras.migrations.__init__
+[218/1159] check ipam.migrations.0071_prefix_scope
+[219/1159] check core.migrations.0010_gfk_indexes
+[220/1159] check dcim.migrations.0215_rackreservation_status
+[221/1159] check circuits.migrations.0047_circuittermination__termination
+[222/1159] check virtualization.migrations.0046_alter_cluster__location_alter_cluster__region_and_more
+[223/1159] check extras.graphql.__init__
+[224/1159] check dcim.migrations.__init__
+[225/1159] check dcim.__init__
+[226/1159] check tenancy.api.__init__
+[227/1159] check wireless.migrations.0011_wirelesslan__location_wirelesslan__region_and_more
+[228/1159] check dcim.migrations.0212_interface_tx_power_negative
+[229/1159] check vpn.migrations.0005_rename_indexes
+[230/1159] check virtualization.migrations.0044_cluster_scope
+[231/1159] check utilities.management.commands.__init__
+[232/1159] check ipam.__init__
+[233/1159] check core.migrations.0014_datasource_sync_interval
+[234/1159] check account.__init__
+[235/1159] check tenancy.__init__
+[236/1159] check netbox.tests.dummy_plugin.middleware
+[237/1159] check ipam.management.commands.__init__
+[238/1159] check core.management.commands.makemigrations
+[239/1159] check dcim.migrations.0197_natural_sort_collation
+[240/1159] check core.migrations.0018_concrete_objecttype
+[241/1159] check users.migrations.0010_add_token_meta_ordering
+[242/1159] check core.management.commands.rqworker
+[243/1159] check extras.migrations.0111_rename_content_types
+[244/1159] check circuits.api.__init__
+[245/1159] check extras.migrations.0131_concrete_objecttype
+[246/1159] check wireless.migrations.0015_extend_wireless_link_abs_distance_upper_limit
+[247/1159] check virtualization.migrations.__init__
+[248/1159] check netbox.api.__init__
+[249/1159] check users.graphql.__init__
+[250/1159] check wireless.migrations.0012_alter_wirelesslan__location_and_more
+[251/1159] check vpn.migrations.0006_charfield_null_choices
+[252/1159] check circuits.migrations.0046_charfield_null_choices
+[253/1159] check dcim.migrations.0210_macaddress_ordering
+[254/1159] check ipam.migrations.0080_populate_service_parent
+[255/1159] check users.tests.__init__
+[256/1159] check extras.migrations.0129_fix_script_paths
+[257/1159] check ipam.migrations.0077_vlangroup_tenant
+[258/1159] check tenancy.api.serializers_.__init__
+[259/1159] check extras.migrations.0103_gfk_indexes
+[260/1159] check extras.migrations.0115_convert_dashboard_widgets
+[261/1159] check ipam.migrations.0082_add_prefix_network_containment_indexes
+[262/1159] check core.graphql.__init__
+[263/1159] check extras.migrations.0100_customfield_ui_attrs
+[264/1159] check netbox.configuration_testing
+[265/1159] check utilities.templatetags.navigation
+[266/1159] check ipam.api.serializers_.__init__
+[267/1159] check dcim.migrations.0198_natural_ordering
+[268/1159] check dcim.migrations.0204_device_role_rebuild
+[269/1159] check extras.migrations.0099_cachedvalue_ordering
+[270/1159] check vpn.api.__init__
+[271/1159] check tenancy.migrations.0020_remove_contactgroupmembership
+[272/1159] check extras.migrations.0105_customfield_min_max_values
+[273/1159] check virtualization.api.__init__
+[274/1159] check virtualization.migrations.0043_qinq_svlan
+[275/1159] check manage
+[276/1159] check tenancy.tests.__init__
+[277/1159] check extras.migrations.0124_remove_staging
+[278/1159] check netbox.tests.dummy_plugin.migrations.__init__
+[279/1159] check ipam.migrations.0081_remove_service_device_virtual_machine_add_parent_gfk_index
+[280/1159] check extras.migrations.0130_imageattachment_description
+[281/1159] check ipam.management.__init__
+[282/1159] check dcim.migrations.0192_inventoryitem_status
+[283/1159] check users.api.serializers_.__init__
+[284/1159] check virtualization.migrations.0048_populate_mac_addresses
+[285/1159] check utilities.templatetags.builtins.__init__
+[286/1159] check circuits.migrations.0049_natural_ordering
+[287/1159] check ipam.migrations.0079_add_service_fhrp_group_parent_gfk
+[288/1159] check utilities.tests.test_request
+[289/1159] check netbox.wsgi
+[290/1159] check extras.migrations.0122_charfield_null_choices
+[291/1159] check core.migrations.0011_move_objectchange
+[292/1159] check extras.migrations.0119_notifications
+[293/1159] check core.migrations.0009_configrevision
+[294/1159] check dcim.graphql.__init__
+[295/1159] check dcim.management.commands.__init__
+[296/1159] check netbox.configuration_example
+[297/1159] check core.management.commands.__init__
+[298/1159] check utilities.management.__init__
+[299/1159] check extras.migrations.0117_move_objectchange
+[300/1159] check circuits.migrations.0052_extend_circuit_abs_distance_upper_limit
+[301/1159] check extras.templatetags.__init__
+[302/1159] check tenancy.migrations.0013_gfk_indexes
+[303/1159] check dcim.migrations.0190_nested_modules
+[304/1159] check tenancy.migrations.0019_contactgroup_comments_tenantgroup_comments
+[305/1159] check dcim.migrations.0203_add_rack_outer_height
+[306/1159] check users.__init__
+[307/1159] check virtualization.api.serializers_.__init__
+[308/1159] check virtualization.migrations.0041_charfield_null_choices
+[309/1159] check extras.migrations.0114_customfield_add_comments
+[310/1159] check ipam.tests.__init__
+[311/1159] check dcim.migrations.0189_moduletype_rack_airflow
+[312/1159] check virtualization.migrations.0047_natural_ordering
+[313/1159] check dcim.migrations.0183_devicetype_exclude_from_utilization
+[314/1159] check dcim.migrations.0187_alter_device_vc_position
+[315/1159] check vpn.__init__
+[316/1159] check utilities.templatetags.mptt
+[317/1159] check account.migrations.__init__
+[318/1159] check extras.management.commands.webhook_receiver
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/extras/management/commands/webhook_receiver.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/extras.management.commands.webhook_receiver.imports --module-name extras.management.commands.webhook_receiver --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/extras/management/commands/webhook_receiver.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/extras/management/commands/webhook_receiver.py
+/Users/angie/Desktop/project/netbox/netbox/extras/management/commands/webhook_receiver.py:51:24: error: in do_ANY: No attribute 'loads' on module 'json' [module-attr]
+
+                body = json.loads(body)
+                       ~~~~~~~~~~
+
+/Users/angie/Desktop/project/netbox/netbox/extras/management/commands/webhook_receiver.py:52:23: error: in do_ANY: No attribute 'dumps' on module 'json' [module-attr]
+
+                print(json.dumps(body, indent=4))
+                      ~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#module-attr
+[319/1159] check core.migrations.0015_remove_redundant_indexes
+[320/1159] check ipam.migrations.__init__
+[321/1159] check wireless.migrations.__init__
+[322/1159] check dcim.migrations.0213_platform_parent
+[323/1159] check dcim.migrations.0202_location_comments_region_comments_sitegroup_comments
+[324/1159] check extras.tests.__init__
+[325/1159] check dcim.migrations.0209_device_component_denorm_site_location
+[326/1159] check extras.migrations.0128_tableconfig
+[327/1159] check netbox.tests.test_registry
+[328/1159] check netbox.tests.dummy_plugin.migrations.0001_initial
+[329/1159] check wireless.api.serializers_.__init__
+[330/1159] check utilities.__init__
+[331/1159] check vpn.api.serializers_.__init__
+[332/1159] check ipam.api.__init__
+[333/1159] check dcim.migrations.0216_latitude_longitude_validators
+[334/1159] check wireless.api.__init__
+[335/1159] check tenancy.migrations.0015_contactassignment_rename_content_type
+[336/1159] check utilities.tests.__init__
+[337/1159] check wireless.migrations.0014_wirelesslangroup_comments
+[338/1159] check dcim.migrations.0184_protect_child_interfaces
+[339/1159] check extras.management.commands.__init__
+[340/1159] check utilities.templatetags.form_helpers
+[341/1159] check tenancy.migrations.0016_charfield_null_choices
+[342/1159] check dcim.migrations.0206_load_module_type_profiles
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/dcim/migrations/0206_load_module_type_profiles.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/dcim.migrations.0206_load_module_type_profiles.imports --module-name dcim.migrations.0206_load_module_type_profiles --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/dcim/migrations/0206_load_module_type_profiles.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/netbox/netbox/dcim/migrations/0206_load_module_type_profiles.py
+/Users/angie/Desktop/project/netbox/netbox/dcim/migrations/0206_load_module_type_profiles.py:29:20: error: in load_initial_data: No attribute 'load' on module 'json' [module-attr]
+
+            data = json.load(f)
+                   ~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#module-attr
+[343/1159] check dcim.management.__init__
+[344/1159] check tenancy.migrations.0017_natural_ordering
+[345/1159] check dcim.tests.__init__
+[346/1159] check core.management.__init__
+[347/1159] check ipam.migrations.0073_charfield_null_choices
+[348/1159] check users.migrations.0012_drop_django_admin_log_table
+[349/1159] check netbox.tests.dummy_plugin.preferences
+[350/1159] check core.migrations.0013_job_data_encoder
+[351/1159] check ipam.migrations.0068_move_l2vpn
+[352/1159] check vpn.migrations.0007_natural_ordering
+[353/1159] check extras.data.un_locode
+[354/1159] check extras.data.__init__
+ninja: build stopped: cannot make progress due to previous errors.
+Computing dependencies
+Analyzing 1009 sources with 0 local dependencies
+Leaving directory '.pytype'
+

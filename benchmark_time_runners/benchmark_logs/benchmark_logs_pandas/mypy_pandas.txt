@@ -1,0 +1,198 @@
+Execution Time: 41.7866s
+Total Errors Found: 139
+========================================
+ERROR BREAKDOWN:
+  - import-untyped: 51
+  - misc: 32
+  - has-type: 32
+  - assignment: 5
+  - arg-type: 4
+  - str: 3
+  - return-value: 3
+  - override: 3
+  - operator: 2
+  - union-attr: 1
+  - attr-defined: 1
+  - 22: 1
+  - 19: 1
+========================================
+
+--- Mypy Output ---
+pandas/pandas/io/common.py:948: error: Definition of "__enter__" in base class "_IOBase" is incompatible with definition in base class "BinaryIO"  [misc]
+pandas/pandas/io/common.py:948: error: Definition of "__enter__" in base class "_IOBase" is incompatible with definition in base class "IO"  [misc]
+pandas/pandas/core/tools/times.py:71: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/computation/ops.py:436: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/_testing/_io.py:84: error: Argument 1 has incompatible type "str | None"; expected "str | PathLike[str]"  [arg-type]
+pandas/pandas/_testing/_io.py:85: error: Argument 1 has incompatible type "str | None"; expected "str | PathLike[str]"  [arg-type]
+pandas/pandas/core/missing.py:610: error: "None" not callable  [misc]
+pandas/pandas/core/missing.py:618: error: "None" not callable  [misc]
+pandas/pandas/core/algorithms.py:1428: error: Argument 1 to "slice" has incompatible type "int | integer[Any]"; expected "int | None"  [arg-type]
+pandas/pandas/core/algorithms.py:1439: error: Argument 2 to "slice" has incompatible type "int | integer[Any]"; expected "int | None"  [arg-type]
+pandas/pandas/core/algorithms.py:1443: error: Argument 1 to "slice" has incompatible type "int | integer[Any]"; expected "int | None"  [arg-type]
+pandas/pandas/core/arrays/masked.py:825: error: Incompatible return value type (got "ndarray[tuple[Any, ...], dtype[numpy.bool[builtins.bool]]] | None", expected "ndarray[tuple[Any, ...], dtype[numpy.bool[builtins.bool]]]")  [return-value]
+pandas/pandas/core/arrays/datetimes.py:143: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/arrays/datetimes.py:176: error: Definition of "copy" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimes.py:176: error: Definition of "_concat_same_type" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimes.py:176: error: Definition of "repeat" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimes.py:176: error: Definition of "T" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimes.py:176: error: Definition of "ravel" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimes.py:176: error: Definition of "delete" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimes.py:328: error: Item "dtype[datetime64[date | int | None]]" of "dtype[datetime64[date | int | None]] | DatetimeTZDtype" has no attribute "_creso"  [union-attr]
+pandas/pandas/core/arrays/_mixins.py:94: error: Definition of "copy" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/_mixins.py:94: error: Definition of "repeat" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/_mixins.py:94: error: Definition of "T" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/_mixins.py:94: error: Definition of "ravel" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/_mixins.py:94: error: Definition of "delete" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/numpy_.py:61: error: Definition of "copy" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/numpy_.py:61: error: Definition of "_concat_same_type" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/numpy_.py:61: error: Definition of "repeat" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/numpy_.py:61: error: Definition of "T" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/numpy_.py:61: error: Definition of "ravel" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/numpy_.py:61: error: Definition of "delete" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:200: error: Definition of "copy" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:200: error: Definition of "_concat_same_type" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:200: error: Definition of "repeat" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:200: error: Definition of "T" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:200: error: Definition of "ravel" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:200: error: Definition of "delete" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/datetimelike.py:1395: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/arrays/datetimelike.py:1459: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/base.py:1315: error: Incompatible return value type (got "tuple[ndarray[tuple[Any, ...], dtype[Any]], ndarray[tuple[Any, ...], dtype[Any]] | Index]", expected "tuple[ndarray[tuple[Any, ...], dtype[signedinteger[_32Bit | _64Bit]]], Index]")  [return-value]
+pandas/pandas/core/arrays/categorical.py:250: error: Definition of "copy" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/categorical.py:250: error: Definition of "repeat" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/categorical.py:250: error: Definition of "T" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/categorical.py:250: error: Definition of "ravel" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/categorical.py:250: error: Definition of "delete" in base class "NDArrayBacked" is incompatible with definition in base class "ExtensionArray"  [misc]
+pandas/pandas/core/arrays/categorical.py:2992: error: Signature of "_delegate_property_set" incompatible with supertype "PandasDelegate"  [override]
+pandas/pandas/core/arrays/categorical.py:2992: note:      Superclass:
+pandas/pandas/core/arrays/categorical.py:2992: note:          def _delegate_property_set(self, name: str, value: Any, *args: Any, **kwargs: Any) -> None
+pandas/pandas/core/arrays/categorical.py:2992: note:      Subclass:
+pandas/pandas/core/arrays/categorical.py:2992: note:          def _delegate_property_set(self, name: str, new_values: Any) -> None
+pandas/pandas/core/strings/accessor.py:468: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/indexes/frozen.py:73: error: Incompatible types in assignment (expression has type "Callable[[FrozenList, Any], FrozenList]", base class "list" defined the type as overloaded function)  [assignment]
+pandas/pandas/core/indexes/frozen.py:118: error: Incompatible types in assignment (expression has type "Callable[[FrozenList, VarArg(Any), KwArg(Any)], Never]", base class "list" defined the type as overloaded function)  [assignment]
+pandas/pandas/core/indexes/frozen.py:121: error: Incompatible types in assignment (expression has type "Callable[[FrozenList, VarArg(Any), KwArg(Any)], Never]", base class "list" defined the type as overloaded function)  [assignment]
+pandas/pandas/io/sql.py:1270: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/io/sql.py:2634: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/io/pytables.py:2991: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/io/pytables.py:4989: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/io/parsers/python_parser.py:168: error: Cannot determine type of "index_names"  [has-type]
+pandas/pandas/io/parsers/python_parser.py:299: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/python_parser.py:336: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/python_parser.py:342: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/python_parser.py:677: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/python_parser.py:1142: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:73: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:99: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:105: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:111: error: Cannot determine type of "index_names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:115: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:126: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:139: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:140: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:142: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:146: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:149: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:152: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:155: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:157: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:160: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:163: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:164: error: Cannot determine type of "index_col"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:195: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:198: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:217: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/io/parsers/c_parser_wrapper.py:254: error: Cannot determine type of "names"  [has-type]
+pandas/pandas/core/series.py:356: error: Incompatible types in assignment (expression has type "property", base class "IndexOpsMixin" defined the type as "bool")  [assignment]
+pandas/pandas/core/indexing.py:2326: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/generic.py:11234: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/frame.py:5294: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/frame.py:8316: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/frame.py:8328: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/reshape/merge.py:2236: error: Cannot determine type of "__add__"  [has-type]
+pandas/pandas/core/reshape/merge.py:2237: error: Cannot determine type of "__add__"  [has-type]
+pandas/pandas/core/indexes/range.py:1421: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/indexes/multi.py:1803: error: Signature of "get_level_values" incompatible with supertype "Index"  [override]
+pandas/pandas/core/indexes/multi.py:1803: note:      Superclass:
+pandas/pandas/core/indexes/multi.py:1803: note:          def _get_level_values(self: Index, level: Any) -> Index
+pandas/pandas/core/indexes/multi.py:1803: note:      Subclass:
+pandas/pandas/core/indexes/multi.py:1803: note:          def get_level_values(self, level: Any) -> Index
+pandas/pandas/core/indexes/multi.py:4048: error: Cannot determine type of "rename"  [has-type]
+pandas/pandas/core/indexes/multi.py:4090: error: Cannot determine type of "rename"  [has-type]
+pandas/pandas/core/indexes/datetimes.py:1130: error: Library stubs not installed for "dateutil.parser"  [import-untyped]
+pandas/pandas/core/indexes/datetimes.py:1130: note: Hint: "python3 -m pip install types-python-dateutil"
+pandas/pandas/core/indexes/datetimes.py:1130: note: (or run "mypy --install-types" to install all missing stub packages)
+pandas/pandas/core/indexes/datetimes.py:1130: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+pandas/pandas/core/indexes/category.py:357: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/groupby/groupby.py:2905: error: Incompatible types in assignment (expression has type "DataFrame", variable has type "Series")  [assignment]
+pandas/pandas/core/groupby/generic.py:2160: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/groupby/ops.py:1141: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/io/formats/style_render.py:910: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+pandas/pandas/core/reshape/reshape.py:389: error: Cannot determine type of "__add__"  [has-type]
+pandas/pandas/core/interchange/column.py:338: error: "ExtensionArray" has no attribute "buffers"  [attr-defined]
+pandas/pandas/io/sas/sas7bdat.py:296: error: Argument 1 to "len" has incompatible type "bytes | None"; expected "Sized"  [arg-type]
+pandas/pandas/tseries/holiday.py:14: error: Library stubs not installed for "dateutil.relativedelta"  [import-untyped]
+pandas/pandas/tseries/holiday.py:547: error: Incompatible return value type (got "Index", expected "DatetimeIndex | Series")  [return-value]
+pandas/pandas/tests/tslibs/test_timezones.py:7: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/tslibs/test_timezones.py:7: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/tslibs/test_array_to_datetime.py:8: error: Library stubs not installed for "dateutil.tz.tz"  [import-untyped]
+pandas/pandas/tests/tseries/offsets/test_fiscal.py:7: error: Library stubs not installed for "dateutil.relativedelta"  [import-untyped]
+pandas/pandas/tests/tseries/offsets/test_easter.py:10: error: Library stubs not installed for "dateutil.easter"  [import-untyped]
+pandas/pandas/tests/tseries/offsets/test_common.py:3: error: Library stubs not installed for "dateutil.tz.tz"  [import-untyped]
+pandas/pandas/tests/tseries/holiday/test_holiday.py:6: error: Library stubs not installed for "dateutil.relativedelta"  [import-untyped]
+pandas/pandas/tests/series/test_constructors.py:8: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/series/indexing/test_datetime.py:11: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/test_timestamp.py:14: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/test_formats.py:7: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/test_formats.py:7: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/test_constructors.py:10: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/test_constructors.py:10: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/test_arithmetic.py:7: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/methods/test_tz_localize.py:5: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/reshape/concat/test_datetimes.py:4: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/reshape/concat/test_append.py:4: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/resample/test_period_index.py:9: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/io/test_parquet.py:1029: error: Library stubs not installed for "pytz"  [import-untyped]
+pandas/pandas/tests/io/test_parquet.py:1029: note: Hint: "python3 -m pip install types-pytz"
+pandas/pandas/tests/io/parser/test_converters.py:8: error: Library stubs not installed for "dateutil.parser"  [import-untyped]
+pandas/pandas/tests/io/json/test_ujson.py:10: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_timezones.py:13: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_iter.py:1: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_iter.py:1: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_formats.py:6: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_formats.py:6: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_constructors.py:12: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/test_constructors.py:13: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_tz_localize.py:8: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_tz_localize.py:8: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_tz_convert.py:3: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_tz_convert.py:3: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_to_period.py:3: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_to_period.py:3: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_resolution.py:1: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_astype.py:3: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/frame/test_ufunc.py:69: error: "_UFunc_Nin2_Nout1[Literal['add'], Literal[22], Literal[0]]" not callable  [misc]
+pandas/pandas/tests/frame/test_ufunc.py:76: error: "_UFunc_Nin1_Nout1[Literal['negative'], Literal[19], None]" not callable  [misc]
+pandas/pandas/tests/frame/methods/test_dropna.py:3: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/arithmetic/conftest.py:32: error: "object" not callable  [operator]
+pandas/pandas/tests/arithmetic/conftest.py:36: error: "object" not callable  [operator]
+pandas/pandas/conftest.py:41: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/tslibs/test_parsing.py:8: error: Library stubs not installed for "dateutil.parser"  [import-untyped]
+pandas/pandas/tests/tools/test_to_datetime.py:15: error: Library stubs not installed for "dateutil.parser"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/methods/test_tz_convert.py:1: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/scalar/timestamp/methods/test_replace.py:4: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexing/test_loc.py:13: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_to_pydatetime.py:6: error: Library stubs not installed for "dateutil.parser"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_to_pydatetime.py:6: error: Library stubs not installed for "dateutil"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_to_pydatetime.py:7: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/indexes/datetimes/methods/test_normalize.py:1: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/frame/test_reductions.py:5: error: Library stubs not installed for "dateutil.tz"  [import-untyped]
+pandas/pandas/tests/dtypes/test_common.py:583: error: Signature of "_is_numeric" incompatible with supertype "ExtensionDtype"  [override]
+pandas/pandas/tests/dtypes/test_common.py:583: note:      Superclass:
+pandas/pandas/tests/dtypes/test_common.py:583: note:          bool
+pandas/pandas/tests/dtypes/test_common.py:583: note:      Subclass:
+pandas/pandas/tests/dtypes/test_common.py:583: note:          def _is_numeric(self) -> bool
+pandas/pandas/tests/api/test_api.py:523: error: Argument 1 to "walk_packages" has incompatible type "list[Path]"; expected "Iterable[str] | None"  [arg-type]
+pandas/pandas/plotting/_matplotlib/core.py:952: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Found 139 errors in 65 files (checked 1457 source files)
+

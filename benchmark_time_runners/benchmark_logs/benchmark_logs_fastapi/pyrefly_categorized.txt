@@ -1,0 +1,961 @@
+Execution Time: 0.2794s
+Total Errors Found: 137
+========================================
+ERROR BREAKDOWN:
+  - bad-argument-type: 85
+  - missing-module-attribute: 20
+  - bad-override: 6
+  - bad-return: 5
+  - no-matching-overload: 4
+  - str: 4
+  - missing-attribute: 3
+  - unbound-name: 3
+  - unexpected-keyword: 2
+  - unsupported-operation: 2
+  - bad-class-definition: 2
+  - invalid-annotation: 1
+========================================
+
+--- Pyrefly Output ---
+ERROR Returned type `list[pydantic.v1.fields.ModelField | Unknown]` is not assignable to declared return type `list[fastapi._compat.model_field.ModelField]` [bad-return]
+  --> fastapi/fastapi/_compat/main.py:57:16
+   |
+57 |         return v1.get_model_fields(model)
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  `ModelField.field_info` has type `FieldInfo`, which is not consistent with `FieldInfo` in `ModelField.field_info` (the type of read-write attributes cannot be changed)
+ERROR Returned type `type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel]` is not assignable to declared return type `type[pydantic.main.BaseModel]` [bad-return]
+   --> fastapi/fastapi/_compat/main.py:126:16
+    |
+126 |         return v1.create_body_model(fields=fields, model_name=model_name)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+ERROR Argument `pydantic.v1.fields.FieldInfo | pydantic.fields.FieldInfo` is not assignable to parameter `field_info` with type `pydantic.v1.fields.FieldInfo` in function `pydantic.v1.schema.get_annotation_from_field_info` [bad-argument-type]
+   --> fastapi/fastapi/_compat/main.py:141:47
+    |
+141 |             annotation=annotation, field_info=field_info, field_name=field_name
+    |                                               ^^^^^^^^^^
+    |
+ERROR Argument `set[type[pydantic.main.BaseModel] | type[pydantic.v1.main.BaseModel] | type[Enum]] | set[type[pydantic.main.BaseModel] | type[Enum] | Unknown] | Unknown` is not assignable to parameter `unique_models` with type `set[TypeModelOrEnum]` in function `fastapi._compat.v2.get_model_name_map` [bad-argument-type]
+   --> fastapi/fastapi/_compat/main.py:259:48
+    |
+259 |         model_name_map = v2.get_model_name_map(all_flat_models)
+    |                                                ^^^^^^^^^^^^^^^
+    |
+ERROR Returned type `dict[TypeModelOrEnum, str] | Unknown` is not assignable to declared return type `dict[type[pydantic.main.BaseModel] | type[Enum], str]` [bad-return]
+   --> fastapi/fastapi/_compat/main.py:264:12
+    |
+264 |     return model_name_map
+    |            ^^^^^^^^^^^^^^
+    |
+ERROR Returned type `tuple[dict[tuple[pydantic.v1.fields.ModelField | Unknown, Literal['serialization', 'validation']], dict[str, Any]], dict[str, dict[str, Any]]]` is not assignable to declared return type `tuple[dict[tuple[fastapi._compat.model_field.ModelField, Literal['serialization', 'validation']], dict[str, Any]], dict[str, dict[str, Any]]]` [bad-return]
+   --> fastapi/fastapi/_compat/main.py:287:20
+    |
+287 |             return v1_field_maps, v1_definitions
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  `ModelField.field_info` has type `FieldInfo`, which is not consistent with `FieldInfo` in `ModelField.field_info` (the type of read-write attributes cannot be changed)
+ERROR Returned type `tuple[dict[tuple[pydantic.v1.fields.ModelField | Unknown, Literal['serialization', 'validation']] | tuple[fastapi._compat.v2.ModelField, Literal['serialization', 'validation']], dict[str, Any]], dict[str, dict[str, Any]]]` is not assignable to declared return type `tuple[dict[tuple[fastapi._compat.model_field.ModelField, Literal['serialization', 'validation']], dict[str, Any]], dict[str, dict[str, Any]]]` [bad-return]
+   --> fastapi/fastapi/_compat/main.py:299:20
+    |
+299 |             return all_field_maps, all_definitions
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  `ModelField.field_info` has type `FieldInfo`, which is not consistent with `FieldInfo` in `ModelField.field_info` (the type of read-write attributes cannot be changed)
+ERROR Argument `dict[tuple[fastapi._compat.model_field.ModelField, Literal['serialization', 'validation']], dict[str, Any]]` is not assignable to parameter `field_mapping` with type `dict[tuple[pydantic.v1.fields.ModelField | Unknown, Literal['serialization', 'validation']], dict[str, Any]]` in function `fastapi._compat.v1.get_schema_from_model_field` [bad-argument-type]
+   --> fastapi/fastapi/_compat/main.py:330:27
+    |
+330 |             field_mapping=field_mapping,
+    |                           ^^^^^^^^^^^^^
+    |
+  `ModelField.field_info` has type `FieldInfo`, which is not consistent with `FieldInfo` in `ModelField.field_info` (the type of read-write attributes cannot be changed)
+ERROR Unexpected keyword argument `errors` in function `BaseException.__init__` [unexpected-keyword]
+   --> fastapi/fastapi/_compat/may_v1.py:105:17
+    |
+105 |                 errors=[error], model=RequestErrorModel
+    |                 ^^^^^^
+    |
+ERROR Unexpected keyword argument `model` in function `BaseException.__init__` [unexpected-keyword]
+   --> fastapi/fastapi/_compat/may_v1.py:105:33
+    |
+105 |                 errors=[error], model=RequestErrorModel
+    |                                 ^^^^^
+    |
+ERROR Argument `type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel]` is not assignable to parameter `model` with type `type[pydantic.v1.main.BaseModel | Dataclass]` in function `pydantic.v1.error_wrappers.ValidationError.__init__` [bad-argument-type]
+   --> fastapi/fastapi/_compat/may_v1.py:105:39
+    |
+105 |                 errors=[error], model=RequestErrorModel
+    |                                       ^^^^^^^^^^^^^^^^^
+    |
+ERROR Could not import `Validator` from `pydantic.class_validators` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:33:43
+   |
+33 |     from pydantic.class_validators import Validator as Validator
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^
+   |
+ WARN `Color` is deprecated [deprecated]
+  --> fastapi/fastapi/_compat/v1.py:34:32
+   |
+34 |     from pydantic.color import Color as Color
+   |                                --------------
+   |
+  The `Color` class is deprecated, use `pydantic_extra_types` instead. See https://docs.pydantic.dev/latest/api/pydantic_extra_types_color/.
+ERROR Could not import `ErrorWrapper` from `pydantic.error_wrappers` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:35:41
+   |
+35 |     from pydantic.error_wrappers import ErrorWrapper as ErrorWrapper
+   |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `MissingError` from `pydantic.errors` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:36:33
+   |
+36 |     from pydantic.errors import MissingError
+   |                                 ^^^^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_FROZENSET` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:38:9
+   |
+38 |         SHAPE_FROZENSET,
+   |         ^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_LIST` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:39:9
+   |
+39 |         SHAPE_LIST,
+   |         ^^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_SEQUENCE` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:40:9
+   |
+40 |         SHAPE_SEQUENCE,
+   |         ^^^^^^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_SET` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:41:9
+   |
+41 |         SHAPE_SET,
+   |         ^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_SINGLETON` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:42:9
+   |
+42 |         SHAPE_SINGLETON,
+   |         ^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_TUPLE` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:43:9
+   |
+43 |         SHAPE_TUPLE,
+   |         ^^^^^^^^^^^
+   |
+ERROR Could not import `SHAPE_TUPLE_ELLIPSIS` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:44:9
+   |
+44 |         SHAPE_TUPLE_ELLIPSIS,
+   |         ^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `UndefinedType` from `pydantic.fields` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:50:9
+   |
+50 |         UndefinedType as UndefinedType,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `TypeModelSet` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:54:33
+   |
+54 |     from pydantic.schema import TypeModelSet as TypeModelSet
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `field_schema` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:56:9
+   |
+56 |         field_schema,
+   |         ^^^^^^^^^^^^
+   |
+ERROR Could not import `model_process_schema` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:57:9
+   |
+57 |         model_process_schema,
+   |         ^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `get_annotation_from_field_info` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:60:9
+   |
+60 |         get_annotation_from_field_info as get_annotation_from_field_info,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `get_flat_models_from_field` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:62:33
+   |
+62 |     from pydantic.schema import get_flat_models_from_field as get_flat_models_from_field
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `get_flat_models_from_fields` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:64:9
+   |
+64 |         get_flat_models_from_fields as get_flat_models_from_fields,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `get_model_name_map` from `pydantic.schema` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:66:33
+   |
+66 |     from pydantic.schema import get_model_name_map as get_model_name_map
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `evaluate_forwardref` from `pydantic.typing` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:69:33
+   |
+69 |     from pydantic.typing import evaluate_forwardref as evaluate_forwardref
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Could not import `lenient_issubclass` from `pydantic.utils` [missing-module-attribute]
+  --> fastapi/fastapi/_compat/v1.py:70:32
+   |
+70 |     from pydantic.utils import lenient_issubclass as lenient_issubclass
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ERROR Argument `type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel] | type[Enum]` is not assignable to parameter `model` with type `type[pydantic.v1.main.BaseModel] | type[Enum]` in function `pydantic.v1.schema.model_process_schema` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v1.py:178:13
+    |
+178 |             model, model_name_map=model_name_map, ref_prefix=REF_PREFIX
+    |             ^^^^^
+    |
+ERROR Argument `dict[type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel] | type[Enum], str]` is not assignable to parameter `model_name_map` with type `dict[TypeModelOrEnum, str]` in function `pydantic.v1.schema.model_process_schema` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v1.py:178:35
+    |
+178 |             model, model_name_map=model_name_map, ref_prefix=REF_PREFIX
+    |                                   ^^^^^^^^^^^^^^
+    |
+ WARN `pydantic.main.BaseModel.update_forward_refs` is deprecated [deprecated]
+   --> fastapi/fastapi/_compat/v1.py:223:5
+    |
+223 |     model.update_forward_refs()
+    |     -------------------------
+    |
+  The `update_forward_refs` method is deprecated; use `model_rebuild` instead.
+ WARN `pydantic.main.BaseModel.dict` is deprecated [deprecated]
+   --> fastapi/fastapi/_compat/v1.py:229:12
+    |
+229 |     return model.dict(**kwargs)
+    |            ----------
+    |
+  The `dict` method is deprecated; use `model_dump` instead.
+ERROR Argument `dict[type[pydantic.main.BaseModel] | type[Enum], str]` is not assignable to parameter `model_name_map` with type `dict[TypeModelOrEnum, str]` in function `pydantic.v1.schema.field_schema` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v1.py:246:31
+    |
+246 |         field, model_name_map=model_name_map, ref_prefix=REF_PREFIX
+    |                               ^^^^^^^^^^^^^^
+    |
+ERROR Argument `set[TypeModelOrEnum] | Unknown` is not assignable to parameter `flat_models` with type `set[type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel] | type[Enum]]` in function `get_model_definitions` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v1.py:265:50
+    |
+265 |     return {}, get_model_definitions(flat_models=models, model_name_map=model_name_map)
+    |                                                  ^^^^^^
+    |
+ERROR Argument `dict[type[pydantic.main.BaseModel] | type[Enum], str]` is not assignable to parameter `model_name_map` with type `dict[type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel] | type[Enum], str]` in function `get_model_definitions` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v1.py:265:73
+    |
+265 |     return {}, get_model_definitions(flat_models=models, model_name_map=model_name_map)
+    |                                                                         ^^^^^^^^^^^^^^
+    |
+ERROR Argument `type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel]` is not assignable to parameter `model` with type `type[pydantic.v1.main.BaseModel | Dataclass]` in function `pydantic.v1.error_wrappers.ValidationError.__init__` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v1.py:298:56
+    |
+298 |     new_error = ValidationError([missing_field_error], RequestErrorModel)
+    |                                                        ^^^^^^^^^^^^^^^^^
+    |
+ WARN `eval_type_lenient` is deprecated [deprecated]
+  --> fastapi/fastapi/_compat/v2.py:28:46
+   |
+28 | from pydantic._internal._typing_extra import eval_type_lenient
+   |                                              -----------------
+   |
+  `eval_type_lenient` is deprecated, use `try_eval_type` instead.
+ WARN `general_plain_validator_function` is deprecated [deprecated]
+  --> fastapi/fastapi/_compat/v2.py:44:9
+   |
+44 |         general_plain_validator_function as with_info_plain_validator_function,  # noqa: F401
+   |         ----------------------------------------------------------------------
+   |
+  `general_plain_validator_function` is deprecated, use `with_info_plain_validator_function` instead.
+ WARN `pydantic._internal._typing_extra.eval_type_lenient` is deprecated [deprecated]
+  --> fastapi/fastapi/_compat/v2.py:50:23
+   |
+50 | evaluate_forwardref = eval_type_lenient
+   |                       -----------------
+   |
+  `eval_type_lenient` is deprecated, use `try_eval_type` instead.
+ERROR `Annotated` is not allowed in this context [invalid-annotation]
+   --> fastapi/fastapi/_compat/v2.py:104:17
+    |
+104 |                 Annotated[annotated_args],
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+ERROR Object of class `object` has no attribute `get` [missing-attribute]
+   --> fastapi/fastapi/_compat/v2.py:182:23
+    |
+182 |     computed_fields = field._type_adapter.core_schema.get("schema", {}).get(
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  Did you mean `ge`?
+ERROR Argument `list[tuple[ModelField, str, CoreSchema]]` is not assignable to parameter `inputs` with type `Sequence[tuple[ModelField, JsonSchemaMode, CoreSchema]]` in function `pydantic.json_schema.GenerateJsonSchema.generate_definitions` [bad-argument-type]
+   --> fastapi/fastapi/_compat/v2.py:264:79
+    |
+264 |     field_mapping, definitions = schema_generator.generate_definitions(inputs=inputs)
+    |                                                                               ^^^^^^
+    |
+ERROR Class member `FastAPI.router` overrides parent class `Starlette` in an inconsistent manner [bad-override]
+   --> fastapi/fastapi/applications.py:968:14
+    |
+968 |         self.router: routing.APIRouter = routing.APIRouter(
+    |              ^^^^^^
+    |
+  `FastAPI.router` has type `APIRouter`, which is not consistent with `Router` in `Starlette.router` (the type of read-write attributes cannot be changed)
+ERROR Class member `FastAPI.exception_handlers` overrides parent class `Starlette` in an inconsistent manner [bad-override]
+   --> fastapi/fastapi/applications.py:983:14
+    |
+983 |         self.exception_handlers: Dict[
+    |              ^^^^^^^^^^^^^^^^^^
+    |
+  `FastAPI.exception_handlers` has type `dict[Any, (Request, Any) -> Awaitable[Response] | Response]`, which is not consistent with `dict[Any, ExceptionHandler] | dict[Unknown, Unknown]` in `Starlette.exception_handlers` (the type of read-write attributes cannot be changed)
+ERROR No matching overload found for function `typing.MutableMapping.setdefault` called with arguments: (type[WebSocketRequestValidationError], (websocket: WebSocket, exc: WebSocketRequestValidationError) -> Coroutine[Unknown, Unknown, None]) [no-matching-overload]
+   --> fastapi/fastapi/applications.py:990:43
+    |
+990 |           self.exception_handlers.setdefault(
+    |  ___________________________________________^
+991 | |             WebSocketRequestValidationError,
+992 | |             # Starlette still has incorrect type specification for the handlers
+993 | |             websocket_request_validation_exception_handler,  # type: ignore
+994 | |         )
+    | |_________^
+    |
+  Possible overloads:
+  (key: Any, default: None = None, /) -> _T | None
+  (key: Any, default: (Request, Any) -> Awaitable[Response] | Response, /) -> (Request, Any) -> Awaitable[Response] | Response [closest match]
+ WARN `fastapi.routing.APIRouter.on_event` is deprecated [deprecated]
+    --> fastapi/fastapi/applications.py:4580:16
+     |
+4580 |         return self.router.on_event(event_type)
+     |                --------------------
+     |
+  on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+ERROR Expected `P` to be a ParamSpec value in function `starlette.background.BackgroundTasks.add_task` [bad-argument-type]
+  --> fastapi/fastapi/background.py:60:32
+   |
+60 |         return super().add_task(func, *args, **kwargs)
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+ WARN `pydantic_core.core_schema.general_plain_validator_function` is deprecated [deprecated]
+   --> fastapi/fastapi/datastructures.py:173:16
+    |
+173 |         return with_info_plain_validator_function(cls._validate)
+    |                ----------------------------------
+    |
+  `general_plain_validator_function` is deprecated, use `with_info_plain_validator_function` instead.
+ WARN `pydantic._internal._typing_extra.eval_type_lenient` is deprecated [deprecated]
+   --> fastapi/fastapi/dependencies/utils.py:245:22
+    |
+245 |         annotation = evaluate_forwardref(annotation, globalns, globalns)
+    |                      -------------------
+    |
+  `eval_type_lenient` is deprecated, use `try_eval_type` instead.
+ERROR Argument `fastapi.temp_pydantic_v1_params.Body | fastapi.params.Body | pydantic.v1.fields.FieldInfo | pydantic.fields.FieldInfo | File | Path | Query` is not assignable to parameter `field_info` with type `pydantic.fields.FieldInfo | None` in function `fastapi.utils.create_model_field` [bad-argument-type]
+   --> fastapi/fastapi/dependencies/utils.py:538:24
+    |
+538 |             field_info=field_info,
+    |                        ^^^^^^^^^^
+    |
+ERROR `cm` may be uninitialized [unbound-name]
+   --> fastapi/fastapi/dependencies/utils.py:582:44
+    |
+582 |     return await stack.enter_async_context(cm)
+    |                                            ^^
+    |
+ERROR Cannot set item in `dict[str, UploadFile | str]` [unsupported-operation]
+   --> fastapi/fastapi/dependencies/utils.py:947:31
+    |
+947 |                 values[key] = param_values
+    |                               ^^^^^^^^^^^^
+    |
+  Argument `list[UploadFile | str]` is not assignable to parameter `value` with type `UploadFile | str` in function `dict.__setitem__`
+ WARN `Color` is deprecated [deprecated]
+  --> fastapi/fastapi/encoders.py:24:28
+   |
+24 | from pydantic.color import Color
+   |                            -----
+   |
+  The `Color` class is deprecated, use `pydantic_extra_types` instead. See https://docs.pydantic.dev/latest/api/pydantic_extra_types_color/.
+ERROR No matching overload found for function `set.__init__` called with arguments: (dict[str, Any] | set[str]) [no-matching-overload]
+   --> fastapi/fastapi/encoders.py:225:22
+    |
+225 |         include = set(include)
+    |                      ^^^^^^^^^
+    |
+  Possible overloads:
+  () -> None
+  (iterable: Iterable[int], /) -> None [closest match]
+ERROR No matching overload found for function `set.__init__` called with arguments: (dict[str, Any] | set[str]) [no-matching-overload]
+   --> fastapi/fastapi/encoders.py:227:22
+    |
+227 |         exclude = set(exclude)
+    |                      ^^^^^^^^^
+    |
+  Possible overloads:
+  () -> None
+  (iterable: Iterable[int], /) -> None [closest match]
+ERROR Argument `pydantic.main.BaseModel | pydantic.v1.main.BaseModel` is not assignable to parameter `model` with type `pydantic.main.BaseModel` in function `fastapi._compat.main._model_dump` [bad-argument-type]
+   --> fastapi/fastapi/encoders.py:236:13
+    |
+236 |             obj,
+    |             ^^^
+    |
+ WARN `pydantic_core.core_schema.general_plain_validator_function` is deprecated [deprecated]
+  --> fastapi/fastapi/openapi/models.py:55:20
+   |
+55 |             return with_info_plain_validator_function(cls._validate)
+   |                    ----------------------------------
+   |
+  `general_plain_validator_function` is deprecated, use `with_info_plain_validator_function` instead.
+ERROR TypedDict members must be declared in the form `field: Annotation` with no assignment [bad-class-definition]
+   --> fastapi/fastapi/openapi/models.py:229:9
+    |
+229 |         __pydantic_config__ = {"extra": "allow"}
+    |         ^^^^^^^^^^^^^^^^^^^
+    |
+ERROR TypedDict members must be declared in the form `field: Annotation` with no assignment [bad-class-definition]
+   --> fastapi/fastapi/openapi/models.py:233:15
+    |
+233 |         class Config:
+    |               ^^^^^^
+    |
+ERROR Class member `HTTPBearer.scheme` overrides parent class `HTTPBase` in an inconsistent manner [bad-override]
+   --> fastapi/fastapi/openapi/models.py:367:5
+    |
+367 |     scheme: Literal["bearer"] = "bearer"
+    |     ^^^^^^
+    |
+  `HTTPBearer.scheme` has type `Literal['bearer']`, which is not consistent with `str` in `HTTPBase.scheme` (the type of read-write attributes cannot be changed)
+ERROR `status_code` may be uninitialized [unbound-name]
+   --> fastapi/fastapi/openapi/utils.py:352:62
+    |
+352 |             operation.setdefault("responses", {}).setdefault(status_code, {})[
+    |                                                              ^^^^^^^^^^^
+    |
+ERROR `status_code` may be uninitialized [unbound-name]
+   --> fastapi/fastapi/openapi/utils.py:370:21
+    |
+370 |                     status_code, {}
+    |                     ^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `annotation` with type `type[Any] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `default_factory` with type `(() -> Any) | ((dict[str, Any]) -> Any) | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `alias` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `alias_priority` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `validation_alias` with type `AliasChoices | AliasPath | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `serialization_alias` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `title` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `field_title_generator` with type `((str, FieldInfo) -> str) | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `description` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `examples` with type `list[Any] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `exclude` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `exclude_if` with type `((Any) -> bool) | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `gt` with type `SupportsGt | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `ge` with type `SupportsGe | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `lt` with type `SupportsLt | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `le` with type `SupportsLe | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `multiple_of` with type `float | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `strict` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `min_length` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `max_length` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `pattern` with type `Pattern[str] | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `allow_inf_nan` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `max_digits` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `decimal_places` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `union_mode` with type `Literal['left_to_right', 'smart'] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `discriminator` with type `Discriminator | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `deprecated` with type `bool | deprecated | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `json_schema_extra` with type `((dict[str, Unknown]) -> None) | dict[str, Unknown] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `frozen` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `validate_default` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `repr` with type `bool` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `init` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `init_var` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `kw_only` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `coerce_numbers_to_str` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `fail_fast` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:134:26
+    |
+134 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `annotation` with type `type[Any] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `default_factory` with type `(() -> Any) | ((dict[str, Any]) -> Any) | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `alias` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `alias_priority` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `validation_alias` with type `AliasChoices | AliasPath | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `serialization_alias` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `title` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `field_title_generator` with type `((str, FieldInfo) -> str) | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `description` with type `str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `examples` with type `list[Any] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `exclude` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `exclude_if` with type `((Any) -> bool) | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `gt` with type `SupportsGt | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `ge` with type `SupportsGe | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `lt` with type `SupportsLt | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `le` with type `SupportsLe | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `multiple_of` with type `float | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `strict` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `min_length` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `max_length` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `pattern` with type `Pattern[str] | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `allow_inf_nan` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `max_digits` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `decimal_places` with type `int | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `union_mode` with type `Literal['left_to_right', 'smart'] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `discriminator` with type `Discriminator | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `deprecated` with type `bool | deprecated | str | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `json_schema_extra` with type `((dict[str, Unknown]) -> None) | dict[str, Unknown] | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `frozen` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `validate_default` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `repr` with type `bool` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `init` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `init_var` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `kw_only` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `coerce_numbers_to_str` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Unpacked keyword argument `(() -> Any) | bool | float | int | str | Any | None` is not assignable to parameter `fail_fast` with type `bool | None` in function `pydantic.fields.FieldInfo.__init__` [bad-argument-type]
+   --> fastapi/fastapi/params.py:591:26
+    |
+591 |         super().__init__(**use_kwargs)
+    |                          ^^^^^^^^^^^^
+    |
+ERROR Class member `APIRoute.methods` overrides parent class `Route` in an inconsistent manner [bad-override]
+   --> fastapi/fastapi/routing.py:626:14
+    |
+626 |         self.methods: Set[str] = {method.upper() for method in methods}
+    |              ^^^^^^^
+    |
+  `APIRoute.methods` has type `set[str]`, which is not consistent with `Unknown | None` in `Route.methods` (the type of read-write attributes cannot be changed)
+ERROR Class member `APIKeyBase.model` overrides parent class `SecurityBase` in an inconsistent manner [bad-override]
+  --> fastapi/fastapi/security/api_key.py:23:14
+   |
+23 |         self.model: APIKey = APIKey(
+   |              ^^^^^
+   |
+  `APIKeyBase.model` has type `APIKey`, which is not consistent with `SecurityBase` in `SecurityBase.model` (the type of read-write attributes cannot be changed)
+ERROR Class member `HTTPBase.model` overrides parent class `SecurityBase` in an inconsistent manner [bad-override]
+  --> fastapi/fastapi/security/http.py:79:14
+   |
+79 |         self.model: HTTPBaseModel = HTTPBaseModel(
+   |              ^^^^^
+   |
+  `HTTPBase.model` has type `HTTPBase`, which is not consistent with `SecurityBase` in `SecurityBase.model` (the type of read-write attributes cannot be changed)
+ERROR Object of class `Param` has no attribute `default` [missing-attribute]
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:112:45
+    |
+112 |         return f"{self.__class__.__name__}({self.default})"
+    |                                             ^^^^^^^^^^^^
+    |
+ERROR Object of class `Body` has no attribute `default` [missing-attribute]
+   --> fastapi/fastapi/temp_pydantic_v1_params.py:556:45
+    |
+556 |         return f"{self.__class__.__name__}({self.default})"
+    |                                             ^^^^^^^^^^^^
+    |
+ERROR No matching overload found for function `typing.Mapping.get` called with arguments: (type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel]) [no-matching-overload]
+   --> fastapi/fastapi/utils.py:165:36
+    |
+165 |         use_type = cloned_types.get(original_type)
+    |                                    ^^^^^^^^^^^^^^^
+    |
+  Possible overloads:
+  (key: type[BaseModel], /) -> type[BaseModel] | None [closest match]
+  (key: type[BaseModel], /, default: type[BaseModel]) -> type[BaseModel]
+  (key: type[BaseModel], /, default: _T) -> _T | type[BaseModel]
+ERROR No matching overload found for function `pydantic.main.create_model` called with arguments: (str, __base__=type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel]) [no-matching-overload]
+   --> fastapi/fastapi/utils.py:167:39
+    |
+167 |             use_type = v1.create_model(original_type.__name__, __base__=original_type)
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  Possible overloads:
+  (model_name: str, /, *, __config__: ConfigDict | None = None, __doc__: str | None = None, __base__: None = None, __module__: str = ..., __validators__: dict[str, (...) -> Any] | None = None, __cls_kwargs__: dict[str, Any] | None = None, __qualname__: str | None = None, **field_definitions: tuple[str, Any] | Any) -> type[BaseModel] [closest match]
+  (model_name: str, /, *, __config__: ConfigDict | None = None, __doc__: str | None = None, __base__: tuple[type[ModelT], ...] | type[ModelT], __module__: str = ..., __validators__: dict[str, (...) -> Any] | None = None, __cls_kwargs__: dict[str, Any] | None = None, __qualname__: str | None = None, **field_definitions: tuple[str, Any] | Any) -> type[ModelT]
+ERROR No matching overload found for function `pydantic.v1.main.create_model` called with arguments: (str, __base__=type[pydantic.main.BaseModel | pydantic.v1.main.BaseModel]) [no-matching-overload]
+   --> fastapi/fastapi/utils.py:167:39
+    |
+167 |             use_type = v1.create_model(original_type.__name__, __base__=original_type)
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  Possible overloads:
+  (__model_name: str, *, __config__: type[BaseConfig] | None = None, __base__: None = None, __module__: str = ..., __validators__: dict[str, classmethod[Any, Ellipsis, Any] | classmethod[Any, Ellipsis, Unknown]] = ..., __cls_kwargs__: dict[str, Any] = ..., **field_definitions: Any) -> type[BaseModel] [closest match]
+  (__model_name: str, *, __config__: type[BaseConfig] | None = None, __base__: tuple[type[Model], ...] | type[Model], __module__: str = ..., __validators__: dict[str, classmethod[Any, Ellipsis, Any] | classmethod[Any, Ellipsis, Unknown]] = ..., __cls_kwargs__: dict[str, Any] = ..., **field_definitions: Any) -> type[Model]
+ERROR Cannot set item in `MutableMapping[type[BaseModel], type[BaseModel]]` [unsupported-operation]
+   --> fastapi/fastapi/utils.py:168:26
+    |
+168 |             cloned_types[original_type] = use_type
+    |                          ^^^^^^^^^^^^^
+    |
+  Argument `type[pydantic.v1.main.BaseModel]` is not assignable to parameter `key` with type `type[pydantic.main.BaseModel]` in function `typing.MutableMapping.__setitem__`
+ERROR Argument `pydantic.v1.fields.ModelField | Unknown` is not assignable to parameter `field` with type `fastapi._compat.model_field.ModelField` in function `create_cloned_field` [bad-argument-type]
+   --> fastapi/fastapi/utils.py:171:21
+    |
+171 |                     f,
+    |                     ^
+    |
+  `ModelField.field_info` has type `FieldInfo`, which is not consistent with `FieldInfo` in `ModelField.field_info` (the type of read-write attributes cannot be changed)
+
+ INFO 137 errors (60 suppressed)

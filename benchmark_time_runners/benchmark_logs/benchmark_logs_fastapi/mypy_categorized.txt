@@ -1,0 +1,11 @@
+Execution Time: 8.7411s
+Total Errors Found: 1
+========================================
+ERROR BREAKDOWN:
+  - arg-type: 1
+========================================
+
+--- Mypy Output ---
+fastapi/fastapi/security/api_key.py:24: error: Argument 1 to "APIKey" has incompatible type "**dict[str, APIKeyIn]"; expected "SecuritySchemeType"  [arg-type]
+Found 1 error in 1 file (checked 52 source files)
+

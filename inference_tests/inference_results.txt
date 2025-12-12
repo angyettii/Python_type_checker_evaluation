@@ -1,0 +1,147 @@
+Test File: inference_test.py
+
+============================================================
+TOOL: Mypy (Standard)
+DESCRIPTION: Standard strictness. Often ignores unannotated functions.
+COMMAND: mypy inference_test.py --ignore-missing-imports
+============================================================
+Success: no issues found in 1 source file
+
+
+============================================================
+TOOL: Mypy (Strict)
+DESCRIPTION: Rigid Enforcer. Checks unannotated bodies.
+COMMAND: mypy inference_test.py --check-untyped-defs --ignore-missing-imports
+============================================================
+inference_test.py:12: error: Argument 1 to "append" of "list" has incompatible type "str"; expected "int"  [arg-type]
+inference_test.py:24: error: Incompatible types in assignment (expression has type "str", variable has type "int")  [assignment]
+inference_test.py:25: error: "int" has no attribute "upper"  [attr-defined]
+inference_test.py:38: error: Unsupported operand types for + ("object" and "int")  [operator]
+inference_test.py:45: error: Item "None" of "str | None" has no attribute "upper"  [union-attr]
+inference_test.py:50: error: Unsupported target for indexed assignment ("tuple[int, int]")  [index]
+Found 6 errors in 1 file (checked 1 source file)
+
+
+============================================================
+TOOL: Pytype
+DESCRIPTION: The Simulator (should not crash now).
+COMMAND: pytype inference_test.py --keep-going
+============================================================
+ninja: Entering directory `.pytype'
+[1/1] check inference_test
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/inference_test.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/inference_test.imports --module-name inference_test --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/inference_test.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/inference_test.py
+/Users/angie/Desktop/project/inference_test.py:38:12: error: in test_dict_vs_object: unsupported operand type(s) for +: str and int [unsupported-operands]
+  Function __add__ on str expects str
+
+    return user["name"] + 1
+           ~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/inference_test.py:45:12: error: in test_optional_handling: No attribute 'upper' on None [attribute-error]
+  In Optional[str]
+
+    return result.upper()
+           ~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/inference_test.py:50:5: error: in test_tuple_immutability: unsupported operand type(s) for item assignment: tuple[int, int] [unsupported-operands]
+  No attribute '__setitem__' on tuple[int, int]
+
+    coords[0] = 5
+    ~~~~~~~~~
+
+/Users/angie/Desktop/project/inference_test.py:64:12: error: in process: No attribute 'status' on Processor [attribute-error]
+
+        if self.status == "ready":
+           ~~~~~~~~~~~
+
+Called from (traceback):
+  line 70, in test_class_flow
+
+For more details, see https://google.github.io/pytype/errors.html
+ninja: build stopped: cannot make progress due to previous errors.
+Computing dependencies
+Analyzing 1 sources with 0 local dependencies
+Leaving directory '.pytype'
+
+
+============================================================
+TOOL: Pyrefly
+DESCRIPTION: The Smart Inferrer.
+COMMAND: pyrefly check inference_test.py
+============================================================
+ERROR Argument `Literal['two']` is not assignable to parameter `object` with type `int` in function `list.append` [bad-argument-type]
+  --> inference_test.py:12:19
+   |
+12 |     values.append("two") 
+   |                   ^^^^^
+   |
+ERROR `+` is not supported between `str` and `Literal[1]` [unsupported-operation]
+  --> inference_test.py:38:12
+   |
+38 |     return user["name"] + 1
+   |            ^^^^^^^^^^^^^^^^
+   |
+  No matching overload found for function `str.__add__` called with arguments: (Literal[1])
+  Possible overloads:
+  (value: LiteralString, /) -> LiteralString
+  (value: str, /) -> str [closest match]
+ERROR Object of class `NoneType` has no attribute `upper` [missing-attribute]
+  --> inference_test.py:45:12
+   |
+45 |     return result.upper()
+   |            ^^^^^^^^^^^^
+   |
+  Did you mean `isupper`?
+ERROR Cannot set item in `tuple[Literal[10], Literal[20]]` [unsupported-operation]
+  --> inference_test.py:50:5
+   |
+50 |     coords[0] = 5
+   |     ^^^^^^^^^
+   |
+  Object of class `tuple` has no attribute `__setitem__`
+  Did you mean `__getitem__`?
+ INFO 4 errors
+
+
+============================================================
+TOOL: Ty
+DESCRIPTION: The Passive Linter.
+COMMAND: ty check inference_test.py
+============================================================
+error[unsupported-operator]: Operator `+` is unsupported between objects of type `Unknown | str | int` and `Literal[1]`
+  --> inference_test.py:38:12
+   |
+36 |     user = {"name": "Alice", "id": 123}
+37 |     print(user["nmae"]) 
+38 |     return user["name"] + 1
+   |            ^^^^^^^^^^^^^^^^
+39 |
+40 | def test_optional_handling(flag):
+   |
+info: rule `unsupported-operator` is enabled by default
+
+warning[possibly-missing-attribute]: Attribute `upper` may be missing on object of type `None | Literal["Success"]`
+  --> inference_test.py:45:12
+   |
+43 |     if flag:
+44 |         result = "Success"
+45 |     return result.upper()
+   |            ^^^^^^^^^^^^
+46 |
+47 | def test_tuple_immutability():
+   |
+info: rule `possibly-missing-attribute` is enabled by default
+
+error[invalid-assignment]: Cannot assign to a subscript on an object of type `tuple[Literal[10], Literal[20]]`
+  --> inference_test.py:50:5
+   |
+48 |     # TEST 7: Tuple Strictness
+49 |     coords = (10, 20)
+50 |     coords[0] = 5
+   |     ^^^^^^^^^
+51 |     return coords
+   |
+info: `tuple[Literal[10], Literal[20]]` does not have a `__setitem__` method.
+info: rule `invalid-assignment` is enabled by default
+
+Found 3 diagnostics

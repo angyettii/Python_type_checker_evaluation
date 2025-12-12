@@ -1,0 +1,69 @@
+Execution Time: 18.7042s
+Total Errors Found: 2
+========================================
+ERROR BREAKDOWN:
+  - bad-return-type: 2
+========================================
+
+--- Pytype Output ---
+ninja: Entering directory `.pytype'
+[1/67] check fastapi.security.utils
+[2/67] check fastapi.openapi.constants
+[3/67] check fastapi.websockets
+[4/67] check fastapi.requests
+[5/67] check fastapi.responses
+[6/67] check fastapi.types
+[7/67] check fastapi.middleware.asyncexitstack
+[8/67] check fastapi.logger
+[9/67] check fastapi.exceptions
+[10/67] check fastapi.cli
+[11/67] check fastapi.middleware.__init__
+[12/67] check fastapi.middleware.httpsredirect
+[13/67] check fastapi.concurrency
+[14/67] check fastapi.background
+[15/67] check fastapi.staticfiles
+[16/67] check fastapi.templating
+[17/67] check fastapi.dependencies.__init__
+[18/67] check fastapi.__main__
+[19/67] check fastapi.testclient
+[20/67] check fastapi.middleware.cors
+[21/67] check fastapi.openapi.__init__
+[22/67] check fastapi.middleware.wsgi
+[23/67] check fastapi.middleware.trustedhost
+[24/67] check fastapi.middleware.gzip
+[25/67] check fastapi._compat.model_field
+[26/67] infer fastapi._compat.__init__
+[27/67] infer fastapi._compat.may_v1
+[28/67] infer fastapi._compat.v1
+[29/67] infer fastapi._compat.main
+[30/67] infer fastapi._compat.shared
+[31/67] infer fastapi._compat.v2
+[32/67] infer fastapi.openapi.models
+[33/67] infer fastapi.params
+[34/67] check fastapi._compat.__init__
+[35/67] check fastapi._compat.main
+FAILED: [code=1] /Users/angie/Desktop/project/.pytype/pyi/fastapi/_compat/main.pyi 
+/Users/angie/Desktop/project/venv/bin/python3.11 -m pytype.main --imports_info /Users/angie/Desktop/project/.pytype/imports/fastapi._compat.main.imports --module-name fastapi._compat.main --platform darwin -V 3.11 -o /Users/angie/Desktop/project/.pytype/pyi/fastapi/_compat/main.pyi --analyze-annotated --nofail --quick /Users/angie/Desktop/project/fastapi/fastapi/_compat/main.py
+/Users/angie/Desktop/project/fastapi/fastapi/_compat/main.py:299:13: error: in get_definitions: bad return type [bad-return-type]
+           Expected: tuple[dict[tuple[fastapi._compat.model_field.ModelField, Literal['serialization', 'validation']], Any], dict[str, dict[str, Any]]]
+  Actually returned: tuple[dict[tuple[fastapi._compat.v2.ModelField, Literal['validation']], Any], dict]
+  Attributes of protocol fastapi._compat.model_field.ModelField are not implemented on fastapi._compat.v2.ModelField: _version
+
+            return all_field_maps, all_definitions
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/angie/Desktop/project/fastapi/fastapi/_compat/main.py:311:9: error: in get_definitions: bad return type [bad-return-type]
+           Expected: tuple[dict[tuple[fastapi._compat.model_field.ModelField, Literal['serialization', 'validation']], Any], dict[str, dict[str, Any]]]
+  Actually returned: tuple[dict[tuple[fastapi._compat.v2.ModelField, Literal['validation']], Any], dict[str, dict[str, Any]]]
+  Attributes of protocol fastapi._compat.model_field.ModelField are not implemented on fastapi._compat.v2.ModelField: _version
+
+        return v2_field_maps, v2_definitions
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+For more details, see https://google.github.io/pytype/errors.html#bad-return-type
+ninja: build stopped: cannot make progress due to previous errors.
+Computing dependencies
+Analyzing 52 sources with 0 local dependencies
+Leaving directory '.pytype'
+
